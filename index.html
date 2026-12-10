@@ -1,0 +1,1277 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<title>LIS BANTEC — Plataforma Clínica Integral</title>
+<meta name="theme-color" content="#14313D" />
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/jsbarcode@3.11.6/dist/JsBarcode.all.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/qrcode@1.5.3/build/qrcode.min.js"></script>
+<style>
+:root{
+  --bg:#EEF2F1;
+  --surface:#FFFFFF;
+  --surface-alt:#E3EBE9;
+  --ink:#14313D;
+  --ink-soft:#5A7078;
+  --accent:#2F8F7B;
+  --accent-dark:#22705F;
+  --accent-soft:#DCEEE9;
+  --line:#D6E1DE;
+  --verde:#2E7D4F; --verde-bg:#E3F2E8;
+  --amarillo:#B8790E; --amarillo-bg:#FBF0DC;
+  --rojo:#B23A32; --rojo-bg:#FBE4E1;
+  --ai:#5B46B8; --ai-bg:#EFEBF9;
+  --radius:10px;
+  --shadow:0 1px 2px rgba(20,49,61,0.06), 0 4px 16px rgba(20,49,61,0.05);
+}
+*{box-sizing:border-box;}
+html,body{margin:0;padding:0;height:100%;}
+body{background:var(--bg);color:var(--ink);font-family:'Inter',sans-serif;-webkit-font-smoothing:antialiased;}
+h1,h2,h3,.display{font-family:'Space Grotesk',sans-serif;}
+.mono{font-family:'IBM Plex Mono',monospace;}
+button{font-family:inherit;cursor:pointer;}
+
+/* ---------- Login Screen ---------- */
+.login-wrap{
+  min-height:100vh;display:flex;align-items:center;justify-content:center;padding:24px;
+  background:radial-gradient(circle at top right, #DCEEE9 0%, #EEF2F1 55%);
+}
+.login-card{
+  background:var(--surface);border:1px solid var(--line);border-radius:16px;
+  box-shadow:0 12px 36px rgba(20,49,61,0.1);max-width:440px;width:100%;padding:34px 32px;
+}
+.login-brand{display:flex;align-items:center;gap:12px;margin-bottom:22px;}
+.login-brand .chip{width:12px;height:28px;border-radius:5px;background:var(--accent);}
+.login-brand h1{font-size:21px;margin:0;line-height:1.1;}
+.login-brand span{font-size:12px;color:var(--ink-soft);display:block;margin-top:2px;}
+.role-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:16px;}
+.role-btn{
+  border:1px solid var(--line);background:var(--bg);border-radius:8px;padding:10px;
+  text-align:left;transition:all .15s;
+}
+.role-btn:hover{border-color:var(--accent);background:var(--accent-soft);}
+.role-btn strong{display:block;font-size:12.5px;color:var(--ink);}
+.role-btn span{font-size:11px;color:var(--ink-soft);}
+
+/* ---------- Layout shell ---------- */
+#app{display:flex;min-height:100vh;}
+.sidebar{
+  width:248px;flex-shrink:0;background:var(--ink);color:#EAF2F0;
+  display:flex;flex-direction:column;padding:20px 14px;position:sticky;top:0;height:100vh;
+}
+.sidebar .brand{display:flex;align-items:center;gap:10px;padding:6px 8px 18px 8px;}
+.sidebar .brand .tube-chip{width:10px;height:22px;border-radius:4px;background:var(--accent);flex-shrink:0;}
+.sidebar .brand-text{font-family:'Space Grotesk';font-weight:700;font-size:15px;line-height:1.15;}
+.sidebar .brand-text span{display:block;font-size:10.5px;font-weight:500;opacity:.65;letter-spacing:.03em;}
+.user-pill{
+  background:rgba(255,255,255,0.07);border-radius:8px;padding:10px 12px;margin-bottom:16px;
+  font-size:12px;border:1px solid rgba(255,255,255,0.08);
+}
+.user-pill strong{display:block;color:#fff;font-size:13px;}
+.user-pill span{color:#9BB3AE;font-size:11px;}
+.nav-item{
+  display:flex;align-items:center;gap:11px;padding:10px 12px;border-radius:8px;
+  color:#C9D8D5;text-decoration:none;font-size:13.5px;font-weight:500;margin-bottom:3px;
+  background:transparent;border:none;width:100%;text-align:left;transition:background .15s;
+}
+.nav-item svg{width:18px;height:18px;flex-shrink:0;}
+.nav-item:hover{background:rgba(255,255,255,0.06);color:#fff;}
+.nav-item.active{background:var(--accent);color:#fff;}
+.sidebar-foot{margin-top:auto;padding-top:12px;border-top:1px solid rgba(255,255,255,0.1);}
+
+.main{flex:1;min-width:0;display:flex;flex-direction:column;}
+.demo-bar{
+  background:#1D4252;color:#DCEEE9;padding:8px 24px;font-size:12px;
+  display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;
+}
+.demo-bar select{
+  background:#14313D;color:#fff;border:1px solid rgba(255,255,255,0.25);
+  border-radius:6px;padding:4px 8px;font-size:12px;
+}
+.content{padding:28px 36px 100px 36px;max-width:1200px;width:100%;margin:0 auto;}
+
+.page-head{display:flex;justify-content:space-between;align-items:flex-end;margin-bottom:24px;flex-wrap:wrap;gap:14px;}
+.page-head h1{font-size:23px;margin:0 0 4px 0;font-weight:700;}
+.page-head p{margin:0;color:var(--ink-soft);font-size:13.5px;}
+
+.btn{
+  border:none;border-radius:8px;padding:10px 16px;font-size:13.5px;font-weight:600;
+  display:inline-flex;align-items:center;gap:7px;transition:all .15s;
+}
+.btn-primary{background:var(--ink);color:#fff;}
+.btn-primary:hover{background:#0d232d;}
+.btn-accent{background:var(--accent);color:#fff;}
+.btn-accent:hover{background:var(--accent-dark);}
+.btn-ai{background:var(--ai);color:#fff;}
+.btn-ai:hover{background:#48359C;}
+.btn-ghost{background:var(--surface);border:1px solid var(--line);color:var(--ink);}
+.btn-ghost:hover{background:var(--surface-alt);}
+.btn-sm{padding:6px 11px;font-size:12px;}
+.btn:disabled{opacity:.4;cursor:not-allowed;}
+
+/* ---------- Cards, Tables, Badges ---------- */
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);}
+.card-pad{padding:20px 22px;}
+.grid-stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px;margin-bottom:24px;}
+.stat{padding:16px 18px;border-radius:var(--radius);background:var(--surface);border:1px solid var(--line);}
+.stat .num{font-family:'Space Grotesk';font-size:26px;font-weight:700;line-height:1;}
+.stat .lbl{font-size:12px;color:var(--ink-soft);margin-top:6px;}
+
+table{width:100%;border-collapse:collapse;font-size:13.5px;}
+th{text-align:left;font-size:11px;text-transform:uppercase;letter-spacing:.04em;color:var(--ink-soft);
+   padding:0 14px 10px 14px;border-bottom:1px solid var(--line);font-weight:600;}
+td{padding:13px 14px;border-bottom:1px solid var(--line);vertical-align:middle;}
+tr:last-child td{border-bottom:none;}
+tr.clickable:hover{background:var(--surface-alt);cursor:pointer;}
+
+.badge{display:inline-flex;align-items:center;gap:5px;padding:3px 10px;border-radius:20px;font-size:11.5px;font-weight:600;}
+.b-registrada{background:#E7ECEB;color:#556B65;}
+.b-muestras{background:var(--accent-soft);color:var(--accent-dark);}
+.b-proceso{background:#E4E9FA;color:#3C51B0;}
+.b-validado{background:var(--verde-bg);color:var(--verde);}
+.b-firmado{background:#EFE6FA;color:#7137B0;}
+.b-emitido{background:var(--ink);color:#fff;}
+.b-pendiente{background:var(--amarillo-bg);color:var(--amarillo);}
+.b-ai{background:var(--ai-bg);color:var(--ai);}
+
+.pill-verde{background:var(--verde-bg);color:var(--verde);}
+.pill-amarillo{background:var(--amarillo-bg);color:var(--amarillo);}
+.pill-rojo{background:var(--rojo-bg);color:var(--rojo);}
+
+/* AI Suggestion Box */
+.ai-box{
+  background:var(--ai-bg);border:1px solid #D4C8F5;border-radius:10px;padding:16px 18px;margin-bottom:14px;
+}
+.ai-header{display:flex;align-items:center;gap:8px;color:var(--ai);font-weight:700;font-size:13px;margin-bottom:6px;}
+.ai-reason{font-size:13px;color:var(--ink);margin-bottom:10px;line-height:1.45;}
+
+/* Forms & Layout Helpers */
+.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;}
+.field{display:flex;flex-direction:column;gap:5px;margin-bottom:14px;}
+.field label{font-size:12px;font-weight:600;color:var(--ink-soft);}
+.field input,.field select,.field textarea{
+  padding:9px 11px;border:1px solid var(--line);border-radius:8px;font-size:13.5px;font-family:inherit;background:#fff;color:var(--ink);
+}
+.field input:focus,.field select:focus,.field textarea:focus{outline:2px solid var(--accent);outline-offset:1px;}
+.two-col{display:grid;grid-template-columns:1.15fr .85fr;gap:20px;align-items:start;}
+.section-title{font-size:12.5px;text-transform:uppercase;letter-spacing:.04em;color:var(--ink-soft);font-weight:700;margin:0 0 12px 0;}
+.tube-row{display:flex;align-items:center;gap:9px;padding:9px 0;border-bottom:1px dashed var(--line);}
+.tube-row:last-child{border-bottom:none;}
+.tube-cap{width:14px;height:26px;border-radius:4px 4px 2px 2px;flex-shrink:0;}
+.tube-code{font-family:'IBM Plex Mono';font-size:12px;background:var(--surface-alt);padding:3px 8px;border-radius:6px;}
+
+.kanban{display:grid;grid-template-columns:repeat(6,minmax(170px,1fr));gap:12px;overflow-x:auto;padding-bottom:6px;}
+.kcol h3{font-size:11.5px;text-transform:uppercase;color:var(--ink-soft);margin:0 0 10px 2px;}
+.kcard{background:var(--surface);border:1px solid var(--line);border-radius:9px;padding:11px 12px;margin-bottom:8px;box-shadow:var(--shadow);}
+.kcard .id{font-family:'IBM Plex Mono';font-size:11.5px;color:var(--ink-soft);}
+.kcard .name{font-weight:600;font-size:13px;margin:3px 0 5px 0;}
+
+.stepper{display:flex;align-items:center;gap:0;margin-bottom:24px;overflow-x:auto;}
+.step{display:flex;align-items:center;gap:8px;flex-shrink:0;}
+.step .dot{width:24px;height:24px;border-radius:50%;background:var(--surface-alt);color:var(--ink-soft);display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:700;border:2px solid var(--line);}
+.step.done .dot{background:var(--accent);color:#fff;border-color:var(--accent);}
+.step.current .dot{background:var(--ink);color:#fff;border-color:var(--ink);}
+.step .lbl{font-size:12px;font-weight:600;color:var(--ink-soft);}
+.step.current .lbl{color:var(--ink);}
+.step-line{width:28px;height:2px;background:var(--line);flex-shrink:0;}
+.step-line.done{background:var(--accent);}
+
+.modal-overlay{position:fixed;inset:0;background:rgba(20,49,61,0.45);display:flex;align-items:center;justify-content:center;z-index:50;padding:20px;}
+.modal{background:#fff;border-radius:14px;max-width:560px;width:100%;max-height:88vh;overflow-y:auto;padding:26px 28px;}
+.exam-check-list{display:flex;flex-direction:column;gap:2px;max-height:210px;overflow-y:auto;border:1px solid var(--line);border-radius:8px;padding:6px;}
+.exam-check{display:flex;align-items:center;gap:9px;padding:7px 8px;border-radius:6px;font-size:13px;}
+.exam-check:hover{background:var(--surface-alt);}
+.exam-check .tag{margin-left:auto;font-size:10.5px;color:var(--ink-soft);}
+.hash-box{font-family:'IBM Plex Mono';font-size:11px;background:var(--surface-alt);padding:9px 11px;border-radius:8px;word-break:break-all;color:var(--ink-soft);}
+
+.toast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%);background:var(--ink);color:#fff;
+  padding:12px 20px;border-radius:30px;font-size:13.5px;font-weight:500;box-shadow:var(--shadow);z-index:100;
+  display:flex;align-items:center;gap:9px;opacity:0;pointer-events:none;transition:opacity .25s;}
+.toast.show{opacity:1;}
+.toast .tube-chip{width:8px;height:8px;border-radius:50%;background:var(--accent);}
+
+@media (max-width:860px){
+  #app{flex-direction:column;}
+  .sidebar{width:100%;height:auto;position:static;}
+  .two-col,.form-grid{grid-template-columns:1fr;}
+  .content{padding:20px 16px;}
+}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<div class="toast" id="toast"></div>
+
+<script>
+/* =========================================================================
+   LIS BANTEC — Demo Full-Stack para Presentación Ejecutiva
+   Roles: ADMIN (Dueño), LAB (Analista), MEDICO (Doctor), PACIENTE
+   ========================================================================= */
+
+const ICONS = {
+  panel:`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="9" rx="1.5"/><rect x="14" y="3" width="7" height="5" rx="1.5"/><rect x="14" y="12" width="7" height="9" rx="1.5"/><rect x="3" y="16" width="7" height="5" rx="1.5"/></svg>`,
+  calendar:`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>`,
+  patients:`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="9" cy="8" r="3.2"/><path d="M3 20c0-3.5 2.8-6 6-6s6 2.5 6 6"/><circle cx="17.5" cy="9" r="2.3"/><path d="M15.5 20c.3-2.6 2-4.5 4.5-4.9"/></svg>`,
+  order:`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 3h6l1 3H8l1-3Z"/><rect x="5" y="6" width="14" height="15" rx="2"/><path d="M9 11h6M9 15h4"/></svg>`,
+  orders:`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 6h16M4 12h16M4 18h10"/></svg>`,
+  doctor:`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4.8 2.3A.3.3 0 1 0 5 2H4a2 2 0 0 0-2 2v5a6 6 0 0 0 6 6v0a6 6 0 0 0 6-6V4a2 2 0 0 0-2-2h-1a.2.2 0 1 0 .3.3"/><path d="M8 15v1a6 6 0 0 0 6 6v0a6 6 0 0 0 6-6v-4"/><circle cx="20" cy="10" r="2"/></svg>`,
+  ai:`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2v4M12 18v4M4.93 4.93l2.83 2.83M16.24 16.24l2.83 2.83M2 12h4M18 12h4M4.93 19.07l2.83-2.83M16.24 7.76l2.83-2.83"/></svg>`,
+  verify:`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="4" width="7" height="7" rx="1"/><rect x="13" y="4" width="7" height="7" rx="1"/><rect x="4" y="13" width="7" height="7" rx="1"/><path d="M14.5 14.5h2.5v2.5M20 14.5h.01M14.5 20h.01M17.5 20H20v-2.5"/></svg>`,
+  plus:`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M12 5v14M5 12h14"/></svg>`,
+  check:`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M20 6 9 17l-5-5"/></svg>`,
+  logout:`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4M16 17l5-5-5-5M21 12H9"/></svg>`
+};
+
+const DB_KEY = "lis_bantec_demo_v3_fullstack";
+
+function seedData(){
+  return {
+    usuarios: [
+      {id:"u1", email:"admin@bantec.ec", pass:"1234", rol:"ADMIN", nombre:"Dr. Roberto Mendoza", cargo:"Director General / Dueño"},
+      {id:"u2", email:"lab@bantec.ec", pass:"1234", rol:"LAB", nombre:"Lcda. Valeria Ortiz", cargo:"Analista de Laboratorio"},
+      {id:"u3", email:"medico@bantec.ec", pass:"1234", rol:"MEDICO", nombre:"Dr. Andrés Villacís", cargo:"Médico Internista"},
+      {id:"u4", email:"maria@correo.com", pass:"1234", rol:"PACIENTE", nombre:"María Elena Suárez", cargo:"Paciente", cedula:"1712345678"}
+    ],
+    tubos: [
+      {id:"lila", nombre:"Tapa Lila — EDTA", color:"#7A5FB0"},
+      {id:"roja", nombre:"Tapa Roja/Amarilla — Suero", color:"#D6A33E"},
+      {id:"celeste", nombre:"Tapa Celeste — Citrato", color:"#4FA6D1"},
+    ],
+    examenes: [
+      {codigo:"GLU", nombre:"Glucosa Basal", unidad:"mg/dL", tubo:"roja", subcategoriaRoja:"quimica", rango:[70,100], precio:6},
+      {codigo:"HBA1C", nombre:"Hemoglobina Glicosilada (HbA1c)", unidad:"%", tubo:"lila", rango:[4.0,5.6], precio:18},
+      {codigo:"COL", nombre:"Colesterol Total", unidad:"mg/dL", tubo:"roja", subcategoriaRoja:"quimica", rango:[120,200], precio:7},
+      {codigo:"TRIG", nombre:"Triglicéridos", unidad:"mg/dL", tubo:"roja", subcategoriaRoja:"quimica", rango:[35,150], precio:8},
+      {codigo:"TGO", nombre:"TGO (AST)", unidad:"U/L", tubo:"roja", subcategoriaRoja:"quimica", rango:[5,40], precio:8},
+      {codigo:"TGP", nombre:"TGP (ALT)", unidad:"U/L", tubo:"roja", subcategoriaRoja:"quimica", rango:[7,56], precio:8},
+      {codigo:"BIL", nombre:"Bilirrubina Total", unidad:"mg/dL", tubo:"roja", subcategoriaRoja:"quimica", rango:[0.2,1.2], precio:7},
+      {codigo:"TSH", nombre:"TSH Ultrasensible", unidad:"µUI/mL", tubo:"roja", subcategoriaRoja:"inmunologia", rango:[0.4,4.0], precio:15},
+      {codigo:"T4L", nombre:"T4 Libre", unidad:"ng/dL", tubo:"roja", subcategoriaRoja:"inmunologia", rango:[0.8,1.8], precio:16},
+      {codigo:"HEM", nombre:"Hemograma Completo", unidad:"—", tubo:"lila", rango:[0,0], precio:10},
+      {codigo:"TP", nombre:"Tiempo de Protrombina", unidad:"seg", tubo:"celeste", rango:[11,13.5], precio:9},
+      {codigo:"OGTT", nombre:"Curva de Glucosa (Tolerancia Oral)", unidad:"mg/dL",
+        tubo:"roja", subcategoriaRoja:"quimica", precio:22,
+        tiempoDependiente:{tipo:"curva", tomas:[
+          {label:"Basal (ayunas)", rango:[70,95]},
+          {label:"1 hora post-carga", rango:[0,180]},
+          {label:"2 horas post-carga", rango:[0,155]},
+        ]}},
+    ],
+    perfiles: [
+      {id:1, nombre:"Chequeo Metabólico Básico", examenes:["GLU","COL","TRIG"], condicion:null},
+      {id:2, nombre:"Perfil Hepático", examenes:["TGO","TGP","BIL"], condicion:null},
+      {id:3, nombre:"Perfil Tiroideo", examenes:["TSH","T4L"], condicion:null},
+      {id:4, nombre:"Perfil Prenatal Básico", examenes:["HEM","GLU","TP"], condicion:{sexo:"F"}},
+    ],
+    pacientes: [
+      {cedula:"1712345678", nombres:"María Elena", apellidos:"Suárez Toapanta", nacimiento:"1990-05-14", sexo:"F", embarazada:false, telefono:"0991234567"},
+      {cedula:"0923456781", nombres:"Carlos Andrés", apellidos:"Rivadeneira León", nacimiento:"1978-11-02", sexo:"M", embarazada:null, telefono:"0987654321"},
+    ],
+    citas: [
+      {id:501, pacienteCedula:"0923456781", pacienteNombre:"Carlos Andrés Rivadeneira León", fecha:"2026-12-10", hora:"08:30", examenes:["GLU","COL","TSH"], estado:"CONFIRMADA", origen:"Portal Paciente"}
+    ],
+    ordenes: [
+      {
+        id:1001,
+        pacienteCedula:"1712345678",
+        pacienteNombre:"María Elena Suárez Toapanta",
+        fecha: new Date(Date.now() - 86400000).toISOString(),
+        estado:"VALIDADO",
+        tubos:[
+          {
+            tipoTubo:"roja", color:"#D6A33E", etiqueta:"Química Sanguínea", codigoBarras:"09122600017",
+            items:[
+              {examCodigo:"GLU", examNombre:"Glucosa Basal", unidad:"mg/dL", rango:[70,100], tomaLabel:null, resultado:138, semaforo:"amarillo"},
+              {examCodigo:"COL", examNombre:"Colesterol Total", unidad:"mg/dL", rango:[120,200], tomaLabel:null, resultado:185, semaforo:"verde"}
+            ]
+          },
+          {
+            tipoTubo:"roja", color:"#D6A33E", etiqueta:"Inmunología / Especiales", codigoBarras:"09122600024",
+            items:[
+              {examCodigo:"TSH", examNombre:"TSH Ultrasensible", unidad:"µUI/mL", rango:[0.4,4.0], tomaLabel:null, resultado:6.8, semaforo:"amarillo"}
+            ]
+          }
+        ],
+        firmas:{},
+        diagnosticoMedico: ""
+      }
+    ],
+    sugerenciasIA: [
+      {
+        id:901,
+        ordenId:1001,
+        pacienteCedula:"1712345678",
+        pacienteNombre:"María Elena Suárez Toapanta",
+        hallazgo:"Glucosa Basal elevada (138 mg/dL) y TSH elevada (6.8 µUI/mL)",
+        justificacion:"La hiperglucemia en ayunas amerita evaluar promedio glucémico trimestral (HbA1c). La elevación de TSH sugiere hipotiroidismo subclínico; se recomienda confirmar con T4 Libre.",
+        examenesSugeridos:["HBA1C","T4L"],
+        estado:"PENDIENTE_MEDICO", // PENDIENTE_MEDICO -> PENDIENTE_PACIENTE -> AGENDADA | RECHAZADA
+        fecha: new Date().toISOString()
+      }
+    ],
+    seq: {"091226": 2},
+    orderSeq: 1002,
+    citaSeq: 502,
+    aiSeq: 902
+  };
+}
+
+function loadDB(){
+  const raw = localStorage.getItem(DB_KEY);
+  if(!raw){ const d = seedData(); localStorage.setItem(DB_KEY, JSON.stringify(d)); return d; }
+  try{ return JSON.parse(raw); }catch(e){ const d = seedData(); localStorage.setItem(DB_KEY, JSON.stringify(d)); return d; }
+}
+function saveDB(){ localStorage.setItem(DB_KEY, JSON.stringify(DB)); }
+let DB = loadDB();
+
+// ---------- Sesión / Auth ----------
+let CURRENT_USER = JSON.parse(sessionStorage.getItem("lis_user") || "null");
+
+function loginAs(userId){
+  const u = DB.usuarios.find(x=>x.id===userId);
+  if(!u) return;
+  CURRENT_USER = u;
+  sessionStorage.setItem("lis_user", JSON.stringify(u));
+  ROUTE = u.rol === "PACIENTE" ? "mi-portal" : (u.rol === "MEDICO" ? "medico-bandeja" : "panel");
+  location.hash = ROUTE;
+  render();
+  toast(`Sesión iniciada como ${u.nombre} (${u.rol})`);
+}
+
+function handleLoginSubmit(ev){
+  ev.preventDefault();
+  const email = ev.target.email.value.trim().toLowerCase();
+  const pass = ev.target.pass.value.trim();
+  const u = DB.usuarios.find(x=>x.email.toLowerCase()===email && x.pass===pass);
+  if(!u){
+    document.getElementById("login-err").textContent = "Credenciales incorrectas. Usa los accesos rápidos de demo abajo.";
+    return false;
+  }
+  loginAs(u.id);
+  return false;
+}
+
+function logout(){
+  CURRENT_USER = null;
+  sessionStorage.removeItem("lis_user");
+  render();
+}
+
+// ---------- Lógica Clínica y Utilidades ----------
+function validarCedulaEC(cedula){
+  if(!/^\d{10}$/.test(cedula)) return false;
+  const provincia = parseInt(cedula.slice(0,2),10);
+  if(provincia < 1 || provincia > 24 || parseInt(cedula[2],10) >= 6) return false;
+  const coef = [2,1,2,1,2,1,2,1,2];
+  let total = 0;
+  for(let i=0;i<9;i++){
+    let v = parseInt(cedula[i],10) * coef[i];
+    if(v >= 10) v -= 9;
+    total += v;
+  }
+  const esperado = (total % 10) === 0 ? 0 : 10 - (total % 10);
+  return esperado === parseInt(cedula[9],10);
+}
+
+function checkDigitLuhn(codigoBase){
+  const digits = codigoBase.split("").map(Number).reverse();
+  let total = 0;
+  digits.forEach((d,i)=>{ if(i % 2 === 0){ d *= 2; if(d>9) d -= 9; } total += d; });
+  return String((10 - (total % 10)) % 10);
+}
+
+function generarCodigoBarras(){
+  const now = new Date();
+  const fechaKey = `${String(now.getDate()).padStart(2,"0")}${String(now.getMonth()+1).padStart(2,"0")}${String(now.getFullYear()).slice(-2)}`;
+  DB.seq[fechaKey] = (DB.seq[fechaKey] || 0) + 1;
+  const base = `${fechaKey}${String(DB.seq[fechaKey]).padStart(4,"0")}`;
+  return base + checkDigitLuhn(base);
+}
+
+function construirTubosOrden(examenCodigos){
+  const quimica = [], inmunologia = [], tomasEspeciales = [], otros = [];
+  examenCodigos.forEach(codigo=>{
+    const ex = DB.examenes.find(e=>e.codigo===codigo);
+    if(!ex) return;
+    if(ex.tubo !== "roja"){ otros.push(ex); return; }
+    if(ex.tiempoDependiente){
+      ex.tiempoDependiente.tomas.forEach((toma, tomaIndex)=> tomasEspeciales.push({ex, toma, tomaIndex}));
+    } else if(ex.subcategoriaRoja === "inmunologia"){
+      inmunologia.push(ex);
+    } else {
+      quimica.push(ex);
+    }
+  });
+
+  const tubos = [];
+  const tuboRoja = DB.tubos.find(t=>t.id==="roja");
+  if(quimica.length){
+    tubos.push({
+      tipoTubo:"roja", color:tuboRoja.color, etiqueta:"Química Sanguínea",
+      items: quimica.map(ex=>({examCodigo:ex.codigo, examNombre:ex.nombre, unidad:ex.unidad, rango:ex.rango, tomaLabel:null, resultado:null, semaforo:null}))
+    });
+  }
+  if(inmunologia.length){
+    tubos.push({
+      tipoTubo:"roja", color:tuboRoja.color, etiqueta:"Inmunología / Especiales",
+      items: inmunologia.map(ex=>({examCodigo:ex.codigo, examNombre:ex.nombre, unidad:ex.unidad, rango:ex.rango, tomaLabel:null, resultado:null, semaforo:null}))
+    });
+  }
+  tomasEspeciales.forEach(({ex, toma})=>{
+    tubos.push({
+      tipoTubo:"roja", color:tuboRoja.color, etiqueta:`${ex.nombre} — ${toma.label}`, esTomaEspecial:true,
+      items:[{examCodigo:ex.codigo, examNombre:ex.nombre, unidad:ex.unidad, rango:toma.rango, tomaLabel:toma.label, resultado:null, semaforo:null}]
+    });
+  });
+  otros.forEach(ex=>{
+    const tubo = DB.tubos.find(t=>t.id===ex.tubo);
+    tubos.push({
+      tipoTubo:ex.tubo, color:tubo.color, etiqueta:ex.nombre,
+      items:[{examCodigo:ex.codigo, examNombre:ex.nombre, unidad:ex.unidad, rango:ex.rango, tomaLabel:null, resultado:null, semaforo:null}]
+    });
+  });
+  return tubos;
+}
+
+function calcularSemaforo(valor, rango){
+  const [min,max] = rango;
+  if(min===0 && max===0) return null;
+  const margenCritico = (max-min) * 0.6;
+  if(valor < min - margenCritico || valor > max + margenCritico) return "rojo";
+  if(valor < min || valor > max) return "amarillo";
+  return "verde";
+}
+
+// Motor de reglas IA al validar resultados de laboratorio
+function evaluarMotorIA(orden){
+  // Evitar duplicar sugerencias para la misma orden
+  if(DB.sugerenciasIA.some(s=>s.ordenId===orden.id)) return;
+
+  const hallazgos = [];
+  const sugeridos = new Set();
+
+  orden.tubos.forEach(t=>{
+    t.items.forEach(it=>{
+      if(it.semaforo === "amarillo" || it.semaforo === "rojo"){
+        if(it.examCodigo === "GLU" && it.resultado > 100){
+          hallazgos.push(`Glucosa elevada (${it.resultado} mg/dL)`);
+          sugeridos.add("HBA1C");
+          sugeridos.add("TRIG");
+        }
+        if(it.examCodigo === "TSH"){
+          hallazgos.push(`TSH fuera de rango (${it.resultado} µUI/mL)`);
+          sugeridos.add("T4L");
+        }
+        if(it.examCodigo === "COL" && it.resultado > 200){
+          hallazgos.push(`Colesterol elevado (${it.resultado} mg/dL)`);
+          sugeridos.add("TRIG");
+        }
+        if((it.examCodigo === "TGO" || it.examCodigo === "TGP") && it.resultado > 40){
+          hallazgos.push(`Transaminasas elevadas (${it.examCodigo}: ${it.resultado} U/L)`);
+          sugeridos.add("BIL");
+        }
+      }
+    });
+  });
+
+  if(sugeridos.size > 0){
+    DB.sugerenciasIA.push({
+      id: DB.aiSeq++,
+      ordenId: orden.id,
+      pacienteCedula: orden.pacienteCedula,
+      pacienteNombre: orden.pacienteNombre,
+      hallazgo: hallazgos.join(" · "),
+      justificacion: "Protocolo preventivo basado en alteración bioquímica detectada. Requiere validación del médico tratante antes de notificar al paciente.",
+      examenesSugeridos: Array.from(sugeridos),
+      estado: "PENDIENTE_MEDICO",
+      fecha: new Date().toISOString()
+    });
+    toast("🤖 Modelo IA generó una sugerencia clínica para revisión médica");
+  }
+}
+
+async function sha256Hex(mensaje){
+  const enc = new TextEncoder().encode(mensaje);
+  const buf = await crypto.subtle.digest("SHA-256", enc);
+  return Array.from(new Uint8Array(buf)).map(b=>b.toString(16).padStart(2,"0")).join("");
+}
+
+function edadDe(fechaNacimiento){
+  const nac = new Date(fechaNacimiento), hoy = new Date();
+  let edad = hoy.getFullYear() - nac.getFullYear();
+  if(hoy.getMonth() < nac.getMonth() || (hoy.getMonth()===nac.getMonth() && hoy.getDate() < nac.getDate())) edad--;
+  return edad;
+}
+
+function contarItems(orden){
+  return orden.tubos.reduce((n,t)=>n+t.items.length,0);
+}
+
+function estadoBadgeClass(estado){
+  return {
+    "REGISTRADA":"b-registrada","MUESTRAS_TOMADAS":"b-muestras","EN_PROCESO":"b-proceso",
+    "VALIDADO":"b-validado","FIRMADO":"b-firmado","EMITIDO":"b-emitido","PENDIENTE":"b-pendiente"
+  }[estado] || "b-registrada";
+}
+
+function estadoLabel(estado){
+  return {
+    "REGISTRADA":"Registrada","MUESTRAS_TOMADAS":"Muestras tomadas","EN_PROCESO":"En proceso",
+    "VALIDADO":"Validado (Lab)","FIRMADO":"Firmado","EMITIDO":"Emitido","PENDIENTE":"Pendiente"
+  }[estado] || estado;
+}
+
+function toast(msg){
+  const t = document.getElementById("toast");
+  t.innerHTML = `<span class="tube-chip"></span> ${msg}`;
+  t.classList.add("show");
+  clearTimeout(window.__toastTimer);
+  window.__toastTimer = setTimeout(()=>t.classList.remove("show"), 3000);
+}
+
+// ---------- Router & Navegación por Rol ----------
+let ROUTE = location.hash.replace("#","") || "panel";
+window.addEventListener("hashchange", ()=>{ ROUTE = location.hash.replace("#","") || "panel"; render(); });
+function navigate(route){ location.hash = route; }
+
+function getNavByRole(rol){
+  if(rol === "PACIENTE"){
+    return [
+      {id:"mi-portal", label:"Mis Resultados y IA", icon:"ai"},
+      {id:"agendar-cita", label:"Agendar Cita", icon:"calendar"},
+      {id:"verificacion", label:"Verificar QR", icon:"verify"},
+    ];
+  }
+  if(rol === "MEDICO"){
+    return [
+      {id:"medico-bandeja", label:"Diagnóstico y IA", icon:"doctor"},
+      {id:"ordenes", label:"Historial Órdenes", icon:"orders"},
+      {id:"pacientes", label:"Pacientes", icon:"patients"},
+    ];
+  }
+  if(rol === "LAB"){
+    return [
+      {id:"panel", label:"Panel Laboratorio", icon:"panel"},
+      {id:"citas-recepcion", label:"Citas Agendadas", icon:"calendar"},
+      {id:"nueva-orden", label:"Nueva Orden", icon:"order"},
+      {id:"ordenes", label:"Órdenes y Muestras", icon:"orders"},
+      {id:"pacientes", label:"Pacientes", icon:"patients"},
+    ];
+  }
+  // ADMIN (Dueño del centro médico: ve todo)
+  return [
+    {id:"panel", label:"Panel Ejecutivo", icon:"panel"},
+    {id:"citas-recepcion", label:"Citas Agendadas", icon:"calendar"},
+    {id:"nueva-orden", label:"Nueva Orden", icon:"order"},
+    {id:"ordenes", label:"Órdenes Lab", icon:"orders"},
+    {id:"medico-bandeja", label:"Módulo Médico / IA", icon:"doctor"},
+    {id:"mi-portal", label:"Vista Paciente", icon:"ai"},
+    {id:"pacientes", label:"Pacientes", icon:"patients"},
+    {id:"verificacion", label:"Verificación QR", icon:"verify"},
+  ];
+}
+
+// ---------- Vista Login ----------
+function renderLogin(){
+  return `
+  <div class="login-wrap">
+    <div class="login-card">
+      <div class="login-brand">
+        <div class="chip"></div>
+        <div>
+          <h1>LIS BANTEC</h1>
+          <span>Sistema Integral de Laboratorio y Diagnóstico Clínico</span>
+        </div>
+      </div>
+      <form onsubmit="return handleLoginSubmit(event)">
+        <div class="field">
+          <label>Correo institucional o de paciente</label>
+          <input type="email" name="email" required placeholder="usuario@bantec.ec" value="admin@bantec.ec" />
+        </div>
+        <div class="field">
+          <label>Contraseña</label>
+          <input type="password" name="pass" required value="1234" />
+        </div>
+        <div id="login-err" style="color:var(--rojo);font-size:12px;margin-bottom:10px;"></div>
+        <button type="submit" class="btn btn-accent" style="width:100%;justify-content:center;">Ingresar al sistema</button>
+      </form>
+
+      <div style="margin-top:24px;padding-top:18px;border-top:1px solid var(--line);">
+        <div style="font-size:11.5px;font-weight:700;color:var(--ink-soft);text-transform:uppercase;letter-spacing:.04em;">
+          Acceso rápido por perfil (Demo Presentación)
+        </div>
+        <div class="role-grid">
+          ${DB.usuarios.map(u=>`
+            <button type="button" class="role-btn" onclick="loginAs('${u.id}')">
+              <strong>${u.rol}</strong>
+              <span>${u.nombre}</span>
+            </button>
+          `).join("")}
+        </div>
+      </div>
+    </div>
+  </div>`;
+}
+
+// ---------- Shell Principal ----------
+function renderShell(){
+  const navItems = getNavByRole(CURRENT_USER.rol);
+  document.getElementById("app").innerHTML = `
+    <aside class="sidebar">
+      <div class="brand">
+        <div class="tube-chip"></div>
+        <div class="brand-text">LIS BANTEC<span>Plataforma Clínica</span></div>
+      </div>
+      <div class="user-pill">
+        <strong>${CURRENT_USER.nombre}</strong>
+        <span>${CURRENT_USER.cargo}</span>
+      </div>
+      <nav>${navItems.map(n=>`
+        <button class="nav-item ${ROUTE.startsWith(n.id)?'active':''}" onclick="navigate('${n.id}')">
+          ${ICONS[n.icon]}<span>${n.label}</span>
+        </button>`).join("")}
+      </nav>
+      <div class="sidebar-foot">
+        <button class="nav-item" onclick="logout()" style="color:#F4A9A3;">
+          ${ICONS.logout}<span>Cerrar sesión</span>
+        </button>
+      </div>
+    </aside>
+    <div class="main">
+      <div class="demo-bar">
+        <span>Modo Demo Activo · Cambia de rol en vivo para simular el flujo completo:</span>
+        <div>
+          <select onchange="loginAs(this.value)">
+            ${DB.usuarios.map(u=>`<option value="${u.id}" ${u.id===CURRENT_USER.id?'selected':''}>${u.rol}: ${u.nombre}</option>`).join("")}
+          </select>
+        </div>
+      </div>
+      <div class="content" id="content"></div>
+    </div>
+  `;
+}
+
+// ---------- VISTAS PACIENTE (Citas, Resultados y Aprobación IA) ----------
+function viewAgendarCita(){
+  const cedulaDefault = CURRENT_USER.cedula || "1712345678";
+  const st = window.__citaForm || (window.__citaForm = {cedula: cedulaDefault, fecha:"2026-12-11", hora:"08:00", examenes:["GLU","COL"]});
+
+  return `
+    <div class="page-head">
+      <div><h1>Agendar Cita de Laboratorio</h1><p>Reserva tu turno para toma de muestras sin filas.</p></div>
+    </div>
+    <div class="two-col">
+      <div class="card card-pad">
+        <form onsubmit="return guardarCita(event)">
+          <div class="field">
+            <label>Cédula del Paciente</label>
+            <input class="mono" value="${st.cedula}" oninput="window.__citaForm.cedula=this.value" required />
+          </div>
+          <div class="form-grid">
+            <div class="field">
+              <label>Fecha preferida</label>
+              <input type="date" value="${st.fecha}" onchange="window.__citaForm.fecha=this.value" required />
+            </div>
+            <div class="field">
+              <label>Horario</label>
+              <select onchange="window.__citaForm.hora=this.value">
+                <option value="07:30">07:30 AM (Ayunas)</option>
+                <option value="08:30" selected>08:30 AM (Ayunas)</option>
+                <option value="10:00">10:00 AM</option>
+                <option value="15:30">03:30 PM</option>
+              </select>
+            </div>
+          </div>
+          <div class="field">
+            <label>Selecciona los exámenes requeridos</label>
+            <div class="exam-check-list">
+              ${DB.examenes.map(ex=>`
+                <label class="exam-check">
+                  <input type="checkbox" ${st.examenes.includes(ex.codigo)?"checked":""}
+                    onchange="toggleArr(window.__citaForm.examenes,'${ex.codigo}'); renderContent();" />
+                  ${ex.nombre} <span class="tag">$${ex.precio}.00</span>
+                </label>
+              `).join("")}
+            </div>
+          </div>
+          <button type="submit" class="btn btn-accent" ${st.examenes.length===0?"disabled":""}>Confirmar Reserva de Cita</button>
+        </form>
+      </div>
+      <div class="card card-pad">
+        <div class="section-title">Resumen de tu reserva</div>
+        <p style="font-size:13px;color:var(--ink-soft);">Exámenes seleccionados: <strong>${st.examenes.length}</strong></p>
+        <div style="font-size:22px;font-weight:700;margin:10px 0;">
+          Total estimado: $${st.examenes.reduce((acc,c)=> acc + (DB.examenes.find(e=>e.codigo===c)?.precio||0), 0)}.00
+        </div>
+        <div style="font-size:12px;color:var(--ink-soft);line-height:1.5;">
+          • Recuerda acudir con 8 a 12 horas de ayuno si seleccionaste Glucosa, Colesterol o Triglicéridos.<br/>
+          • Al llegar a recepción, tu cita se convertirá en orden con un solo clic.
+        </div>
+      </div>
+    </div>
+  `;
+}
+
+function guardarCita(ev){
+  ev.preventDefault();
+  const st = window.__citaForm;
+  const pac = DB.pacientes.find(p=>p.cedula===st.cedula);
+  if(!pac){ toast("Cédula no registrada en el sistema"); return false; }
+
+  DB.citas.push({
+    id: DB.citaSeq++,
+    pacienteCedula: pac.cedula,
+    pacienteNombre: `${pac.nombres} ${pac.apellidos}`,
+    fecha: st.fecha,
+    hora: st.hora,
+    examenes: [...st.examenes],
+    estado: "CONFIRMADA",
+    origen: "Portal Paciente"
+  });
+  saveDB();
+  toast("¡Cita agendada con éxito!");
+  navigate(CURRENT_USER.rol === "PACIENTE" ? "mi-portal" : "citas-recepcion");
+  return false;
+}
+
+function viewMiPortal(){
+  const cedula = CURRENT_USER.cedula || "1712345678";
+  const misOrdenes = DB.ordenes.filter(o=>o.pacienteCedula===cedula);
+  const misCitas = DB.citas.filter(c=>c.pacienteCedula===cedula);
+  const sugerenciasPaciente = DB.sugerenciasIA.filter(s=>s.pacienteCedula===cedula && s.estado==="PENDIENTE_PACIENTE");
+
+  return `
+    <div class="page-head">
+      <div><h1>Portal del Paciente</h1><p>Consulta tus resultados, diagnósticos médicos y recomendaciones personalizadas.</p></div>
+      <button class="btn btn-accent" onclick="navigate('agendar-cita')">${ICONS.plus} Agendar nueva cita</button>
+    </div>
+
+    ${sugerenciasPaciente.length ? `
+      <div class="section-title" style="color:var(--ai);">Recomendaciones Médicas e IA para ti</div>
+      ${sugerenciasPaciente.map(s=>`
+        <div class="ai-box">
+          <div class="ai-header">${ICONS.ai} Sugerencia aprobada por tu Médico Tratante</div>
+          <div class="ai-reason">
+            <strong>Motivo:</strong> ${s.hallazgo}<br/>
+            <span>${s.justificacion}</span><br/>
+            <strong>Exámenes recomendados:</strong> ${s.examenesSugeridos.map(c=>DB.examenes.find(e=>e.codigo===c)?.nombre).join(", ")}
+          </div>
+          <div style="display:flex;gap:10px;">
+            <button class="btn btn-ai btn-sm" onclick="aprobarSugerenciaPaciente(${s.id})">Aceptar y Agendar Cita Automática</button>
+            <button class="btn btn-ghost btn-sm" onclick="rechazarSugerencia(${s.id})">Descartar</button>
+          </div>
+        </div>
+      `).join("")}
+    ` : ""}
+
+    <div class="two-col">
+      <div>
+        <div class="section-title">Mis Resultados de Laboratorio</div>
+        ${misOrdenes.map(o=>`
+          <div class="card card-pad" style="margin-bottom:14px;">
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
+              <div><strong>Orden #${o.id}</strong> · <span style="font-size:12px;color:var(--ink-soft);">${new Date(o.fecha).toLocaleDateString("es-EC")}</span></div>
+              <span class="badge ${estadoBadgeClass(o.estado)}">${estadoLabel(o.estado)}</span>
+            </div>
+            ${o.tubos.map(t=>t.items.map(it=>`
+              <div style="display:flex;justify-content:space-between;padding:6px 0;border-bottom:1px dashed var(--line);font-size:13px;">
+                <span>${it.examNombre}</span>
+                <span><strong>${it.resultado ?? "Pendiente"}</strong> ${it.unidad}
+                  ${it.semaforo ? `<span class="badge pill-${it.semaforo}" style="margin-left:6px;">${it.semaforo.toUpperCase()}</span>` : ""}
+                </span>
+              </div>
+            `).join("")).join("")}
+            ${o.diagnosticoMedico ? `
+              <div style="margin-top:12px;background:var(--accent-soft);padding:10px 12px;border-radius:8px;font-size:13px;">
+                <strong>Diagnóstico del Médico:</strong><br/>${o.diagnosticoMedico}
+              </div>
+            ` : `<div style="margin-top:10px;font-size:12px;color:var(--ink-soft);">En espera de diagnóstico médico final.</div>`}
+          </div>
+        `).join("") || `<div class="card card-pad">No tienes órdenes registradas.</div>`}
+      </div>
+
+      <div>
+        <div class="section-title">Mis Próximas Citas</div>
+        <div class="card card-pad">
+          ${misCitas.length ? misCitas.map(c=>`
+            <div style="padding:10px 0;border-bottom:1px dashed var(--line);">
+              <div style="display:flex;justify-content:space-between;">
+                <strong>${c.fecha} · ${c.hora}</strong>
+                <span class="badge b-muestras">${c.estado}</span>
+              </div>
+              <div style="font-size:12px;color:var(--ink-soft);margin-top:4px;">
+                ${c.examenes.map(cod=>DB.examenes.find(e=>e.codigo===cod)?.nombre).join(", ")}
+              </div>
+            </div>
+          `).join("") : `<div style="font-size:13px;color:var(--ink-soft);">No tienes citas programadas.</div>`}
+        </div>
+      </div>
+    </div>
+  `;
+}
+
+function aprobarSugerenciaPaciente(sugId){
+  const s = DB.sugerenciasIA.find(x=>x.id===sugId);
+  if(!s) return;
+  s.estado = "AGENDADA";
+  DB.citas.push({
+    id: DB.citaSeq++,
+    pacienteCedula: s.pacienteCedula,
+    pacienteNombre: s.pacienteNombre,
+    fecha: "2026-12-14",
+    hora: "08:00",
+    examenes: [...s.examenesSugeridos],
+    estado: "CONFIRMADA",
+    origen: "Sugerencia IA + Aprobación Médica"
+  });
+  saveDB();
+  toast("¡Exámenes aceptados! Se ha creado tu cita automáticamente.");
+  renderContent();
+}
+
+// ---------- VISTA RECEPCIÓN: Citas Agendadas ----------
+function viewCitasRecepcion(){
+  return `
+    <div class="page-head">
+      <div><h1>Citas Agendadas</h1><p>Convierte las reservas de pacientes en órdenes activas de laboratorio.</p></div>
+    </div>
+    <div class="card">
+      <table>
+        <thead><tr><th>Cita</th><th>Paciente</th><th>Fecha y Hora</th><th>Exámenes</th><th>Origen</th><th>Acción</th></tr></thead>
+        <tbody>
+          ${DB.citas.map(c=>`
+            <tr>
+              <td class="mono">#${c.id}</td>
+              <td><strong>${c.pacienteNombre}</strong><br/><span class="mono" style="font-size:11px;">${c.pacienteCedula}</span></td>
+              <td>${c.fecha} · ${c.hora}</td>
+              <td>${c.examenes.join(", ")}</td>
+              <td><span class="badge b-ai">${c.origen}</span></td>
+              <td>
+                ${c.estado==="CONFIRMADA" ?
+                  `<button class="btn btn-accent btn-sm" onclick="convertirCitaEnOrden(${c.id})">Recepcionar y Generar Tubos</button>` :
+                  `<span class="badge b-validado">Orden Generada</span>`}
+              </td>
+            </tr>
+          `).join("")}
+        </tbody>
+      </table>
+    </div>
+  `;
+}
+
+function convertirCitaEnOrden(citaId){
+  const c = DB.citas.find(x=>x.id===citaId);
+  if(!c) return;
+  const tubos = construirTubosOrden(c.examenes);
+  tubos.forEach(t=> t.codigoBarras = generarCodigoBarras());
+  const nuevaOrden = {
+    id: DB.orderSeq++,
+    pacienteCedula: c.pacienteCedula,
+    pacienteNombre: c.pacienteNombre,
+    fecha: new Date().toISOString(),
+    estado: "REGISTRADA",
+    tubos,
+    firmas: {},
+    diagnosticoMedico: ""
+  };
+  DB.ordenes.push(nuevaOrden);
+  c.estado = "ATENDIDA";
+  saveDB();
+  toast(`Cita #${c.id} convertida en Orden #${nuevaOrden.id}`);
+  navigate(`orden-detalle/${nuevaOrden.id}`);
+}
+
+// ---------- VISTA MÉDICO: Diagnóstico y Aprobación de Sugerencias IA ----------
+function viewMedicoBandeja(){
+  const pendientesIA = DB.sugerenciasIA.filter(s=>s.estado==="PENDIENTE_MEDICO");
+  const ordenesRevision = DB.ordenes.filter(o=>["VALIDADO","FIRMADO","EMITIDO"].includes(o.estado));
+
+  return `
+    <div class="page-head">
+      <div><h1>Estación Médica y Copiloto IA</h1><p>Revisa resultados validados, emite diagnósticos y aprueba estudios complementarios.</p></div>
+    </div>
+
+    <div class="section-title" style="color:var(--ai);">1. Sugerencias del Modelo Clínico pendientes de tu aprobación (${pendientesIA.length})</div>
+    ${pendientesIA.length ? pendientesIA.map(s=>`
+      <div class="ai-box">
+        <div class="ai-header">${ICONS.ai} Alerta Predictiva — Orden #${s.ordenId} · ${s.pacienteNombre}</div>
+        <div class="ai-reason">
+          <strong>Hallazgo analítico:</strong> ${s.hallazgo}<br/>
+          <span>${s.justificacion}</span><br/>
+          <strong>Exámenes propuestos:</strong> ${s.examenesSugeridos.map(c=>DB.examenes.find(e=>e.codigo===c)?.nombre).join(" + ")}
+        </div>
+        <div style="display:flex;gap:10px;">
+          <button class="btn btn-ai btn-sm" onclick="aprobarSugerenciaMedico(${s.id})">${ICONS.check} Aprobar y Enviar al Paciente</button>
+          <button class="btn btn-ghost btn-sm" onclick="rechazarSugerencia(${s.id})">Rechazar Sugerencia</button>
+        </div>
+      </div>
+    `).join("") : `<div class="card card-pad" style="margin-bottom:20px;font-size:13px;color:var(--ink-soft);">No hay sugerencias de IA pendientes de aprobación médica.</div>`}
+
+    <div class="section-title">2. Órdenes Listas para Diagnóstico y Firma Médica</div>
+    ${ordenesRevision.map(o=>`
+      <div class="card card-pad" style="margin-bottom:16px;">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;">
+          <div>
+            <strong style="font-size:15px;">Orden #${o.id} — ${o.pacienteNombre}</strong>
+            <div style="font-size:12px;color:var(--ink-soft);">Cédula: ${o.pacienteCedula}</div>
+          </div>
+          <span class="badge ${estadoBadgeClass(o.estado)}">${estadoLabel(o.estado)}</span>
+        </div>
+
+        <table style="margin-bottom:14px;">
+          <thead><tr><th>Examen</th><th>Resultado</th><th>Rango Ref.</th><th>Estado</th></tr></thead>
+          <tbody>
+            ${o.tubos.map(t=>t.items.map(it=>`
+              <tr>
+                <td>${it.examNombre}</td>
+                <td class="mono"><strong>${it.resultado}</strong> ${it.unidad}</td>
+                <td class="mono">${it.rango[0]} - ${it.rango[1]}</td>
+                <td>${it.semaforo ? `<span class="badge pill-${it.semaforo}">${it.semaforo.toUpperCase()}</span>` : "—"}</td>
+              </tr>
+            `).join("")).join("")}
+          </tbody>
+        </table>
+
+        <div class="field">
+          <label>Diagnóstico y Recomendaciones Clínicas (Visible para el paciente)</label>
+          <textarea id="diag-${o.id}" rows="2" placeholder="Escribe la interpretación clínica...">${o.diagnosticoMedico||""}</textarea>
+        </div>
+        <div style="display:flex;gap:10px;align-items:center;">
+          <button class="btn btn-primary btn-sm" onclick="guardarDiagnosticoYFirmar(${o.id})">
+            ${ICONS.check} Guardar Diagnóstico y Firmar Informe
+          </button>
+          <button class="btn btn-ghost btn-sm" onclick="navigate('orden-detalle/${o.id}')">Ver trazabilidad de tubos</button>
+        </div>
+      </div>
+    `).join("")}
+  `;
+}
+
+function aprobarSugerenciaMedico(sugId){
+  const s = DB.sugerenciasIA.find(x=>x.id===sugId);
+  if(!s) return;
+  s.estado = "PENDIENTE_PACIENTE";
+  saveDB();
+  toast("Sugerencia aprobada. Ahora el paciente puede aceptarla desde su portal.");
+  renderContent();
+}
+
+function rechazarSugerencia(sugId){
+  const s = DB.sugerenciasIA.find(x=>x.id===sugId);
+  if(s){ s.estado = "RECHAZADA"; saveDB(); renderContent(); toast("Sugerencia descartada."); }
+}
+
+async function guardarDiagnosticoYFirmar(ordenId){
+  const o = DB.ordenes.find(x=>x.id===ordenId);
+  if(!o) return;
+  const txt = document.getElementById(`diag-${ordenId}`).value.trim();
+  o.diagnosticoMedico = txt || "Resultados revisados por médico tratante.";
+  if(!o.firmas.TECNICO){
+    o.firmas.TECNICO = {hash: await sha256Hex(`AUTO_LAB|${o.id}`), fecha: new Date().toISOString()};
+  }
+  o.firmas.DIRECTOR = {hash: await sha256Hex(`MEDICO|${o.id}|${txt}`), fecha: new Date().toISOString()};
+  o.estado = "EMITIDO";
+  saveDB();
+  toast(`Diagnóstico guardado e Informe #${o.id} EMITIDO al paciente.`);
+  renderContent();
+}
+
+// ---------- VISTAS DE LABORATORIO Y PANEL EJECUTIVO (Original mejorado) ----------
+function viewPanel(){
+  const estados = ["REGISTRADA","MUESTRAS_TOMADAS","EN_PROCESO","VALIDADO","FIRMADO","EMITIDO"];
+  const counts = {}; estados.forEach(e=>counts[e]=0);
+  DB.ordenes.forEach(o=>{ if(counts[o.estado]!==undefined) counts[o.estado]++; });
+  const ingresosEst = DB.ordenes.reduce((sum,o)=> sum + o.tubos.reduce((s2,t)=> s2 + t.items.reduce((s3,it)=> s3 + (DB.examenes.find(e=>e.codigo===it.examCodigo)?.precio||10),0),0),0);
+
+  return `
+    <div class="page-head">
+      <div><h1>${CURRENT_USER.rol==='ADMIN'?'Panel Ejecutivo del Centro Médico':'Panel de Laboratorio'}</h1>
+      <p>Monitoreo operativo en tiempo real, flujo de muestras e indicadores clave.</p></div>
+      <button class="btn btn-accent" onclick="navigate('nueva-orden')">${ICONS.plus} Nueva orden</button>
+    </div>
+    <div class="grid-stats">
+      <div class="stat"><div class="num">${DB.pacientes.length}</div><div class="lbl">Pacientes activos</div></div>
+      <div class="stat"><div class="num">${DB.citas.filter(c=>c.estado==='CONFIRMADA').length}</div><div class="lbl">Citas por recepcionar</div></div>
+      <div class="stat"><div class="num" style="color:var(--ai)">${DB.sugerenciasIA.length}</div><div class="lbl">Sugerencias IA generadas</div></div>
+      <div class="stat"><div class="num" style="color:var(--verde)">$${ingresosEst}</div><div class="lbl">Facturación estimada (Demo)</div></div>
+    </div>
+    <div class="section-title">Tablero Kanban de Operaciones</div>
+    <div class="kanban">
+      ${estados.map(est=>`
+        <div class="kcol">
+          <h3>${estadoLabel(est)} · ${counts[est]}</h3>
+          ${DB.ordenes.filter(o=>o.estado===est).map(o=>`
+            <div class="kcard clickable" onclick="navigate('orden-detalle/${o.id}')">
+              <div class="id">#${o.id}</div>
+              <div class="name">${o.pacienteNombre}</div>
+              <div style="font-size:11.5px;color:var(--ink-soft)">${o.tubos.length} tubo(s) · ${contarItems(o)} ex.</div>
+            </div>`).join("") || `<div style="font-size:12px;color:var(--ink-soft);padding:6px 2px;">Sin órdenes</div>`}
+        </div>
+      `).join("")}
+    </div>
+  `;
+}
+
+function viewPacientes(){
+  return `
+    <div class="page-head">
+      <div><h1>Pacientes</h1><p>Historia clínica única validada por cédula ecuatoriana.</p></div>
+      <button class="btn btn-accent" onclick="window.__modal='nuevo-paciente';renderContent();">${ICONS.plus} Nuevo paciente</button>
+    </div>
+    <div class="card">
+      <table>
+        <thead><tr><th>Cédula</th><th>Nombre</th><th>Sexo</th><th>Edad</th><th>Teléfono</th><th></th></tr></thead>
+        <tbody>
+          ${DB.pacientes.map(p=>`
+            <tr>
+              <td class="mono">${p.cedula}</td>
+              <td>${p.nombres} ${p.apellidos}</td>
+              <td>${p.sexo}</td>
+              <td>${edadDe(p.nacimiento)} años</td>
+              <td>${p.telefono||"—"}</td>
+              <td><button class="btn btn-ghost btn-sm" onclick="navigate('nueva-orden?cedula=${p.cedula}')">Crear orden</button></td>
+            </tr>`).join("")}
+        </tbody>
+      </table>
+    </div>
+  `;
+}
+
+function modalNuevoPaciente(){
+  return `
+  <div class="modal-overlay" onclick="if(event.target===this){window.__modal=null;renderContent();}">
+    <div class="modal">
+      <h2>Nuevo paciente</h2>
+      <form onsubmit="return submitNuevoPaciente(event)">
+        <div class="field"><label>Cédula</label><input class="mono" name="cedula" maxlength="10" required /><div style="color:var(--rojo);font-size:11px;" id="err-cedula"></div></div>
+        <div class="form-grid">
+          <div class="field"><label>Nombres</label><input name="nombres" required /></div>
+          <div class="field"><label>Apellidos</label><input name="apellidos" required /></div>
+          <div class="field"><label>Nacimiento</label><input type="date" name="nacimiento" required /></div>
+          <div class="field"><label>Sexo</label><select name="sexo"><option value="F">Femenino</option><option value="M">Masculino</option></select></div>
+        </div>
+        <div class="field"><label>Teléfono</label><input name="telefono" /></div>
+        <div style="display:flex;gap:10px;justify-content:flex-end;">
+          <button type="button" class="btn btn-ghost" onclick="window.__modal=null;renderContent();">Cancelar</button>
+          <button type="submit" class="btn btn-accent">Guardar</button>
+        </div>
+      </form>
+    </div>
+  </div>`;
+}
+
+function submitNuevoPaciente(ev){
+  ev.preventDefault();
+  const f = ev.target, cedula = f.cedula.value.trim();
+  if(!validarCedulaEC(cedula)){ document.getElementById("err-cedula").textContent = "Cédula inválida (dígito verificador)."; return false; }
+  DB.pacientes.push({cedula, nombres:f.nombres.value.trim(), apellidos:f.apellidos.value.trim(), nacimiento:f.nacimiento.value, sexo:f.sexo.value, telefono:f.telefono.value.trim()});
+  saveDB(); window.__modal = null; toast("Paciente registrado"); renderContent(); return false;
+}
+
+function viewNuevaOrden(){
+  const params = new URLSearchParams((ROUTE.split("?")[1]||""));
+  const st = window.__ordenForm || (window.__ordenForm = {cedula: params.get("cedula")||"1712345678", perfiles:[], examenesExtra:[]});
+  if(params.get("cedula")) st.cedula = params.get("cedula");
+  const paciente = DB.pacientes.find(p=>p.cedula===st.cedula);
+  const examenesSeleccionados = new Set();
+  st.perfiles.forEach(pid=> DB.perfiles.find(x=>x.id===pid)?.examenes.forEach(e=>examenesSeleccionados.add(e)));
+  st.examenesExtra.forEach(e=>examenesSeleccionados.add(e));
+  const tubosPreview = construirTubosOrden(Array.from(examenesSeleccionados));
+
+  return `
+    <div class="page-head"><div><h1>Nueva Orden de Laboratorio</h1><p>Consolidación inteligente de tubos y generación automática de códigos de barras.</p></div></div>
+    <div class="two-col">
+      <div>
+        <div class="card card-pad" style="margin-bottom:16px;">
+          <div class="section-title">1. Paciente</div>
+          <div class="field"><label>Cédula</label><input class="mono" value="${st.cedula}" oninput="window.__ordenForm.cedula=this.value; renderContent();" /></div>
+          ${paciente ? `<div style="background:var(--accent-soft);padding:10px;border-radius:8px;font-size:13px;"><strong>${paciente.nombres} ${paciente.apellidos}</strong></div>` : `<div style="color:var(--rojo);font-size:12px;">Paciente no encontrado</div>`}
+        </div>
+        <div class="card card-pad" style="margin-bottom:16px;">
+          <div class="section-title">2. Exámenes</div>
+          <div class="exam-check-list">
+            ${DB.examenes.map(ex=>`
+              <label class="exam-check">
+                <input type="checkbox" ${st.examenesExtra.includes(ex.codigo)?"checked":""} onchange="toggleArr(window.__ordenForm.examenesExtra,'${ex.codigo}'); renderContent();" />
+                ${ex.nombre} <span class="tag">${ex.codigo}</span>
+              </label>`).join("")}
+          </div>
+        </div>
+        <button class="btn btn-accent" ${(!paciente || examenesSeleccionados.size===0)?"disabled":""} onclick="crearOrden()">Generar Orden (${tubosPreview.length} tubos)</button>
+      </div>
+      <div class="card card-pad">
+        <div class="section-title">Tubos Físicos Requeridos</div>
+        ${tubosPreview.map(t=>`
+          <div class="tube-row">
+            <div class="tube-cap" style="background:${t.color}"></div>
+            <div><strong>${t.etiqueta}</strong><div style="font-size:12px;color:var(--ink-soft);">${t.items.map(i=>i.examNombre).join(", ")}</div></div>
+          </div>`).join("") || `<div style="font-size:13px;color:var(--ink-soft);">Selecciona exámenes...</div>`}
+      </div>
+    </div>
+  `;
+}
+
+function toggleArr(arr, val){ const i = arr.indexOf(val); if(i>=0) arr.splice(i,1); else arr.push(val); }
+
+function crearOrden(){
+  const st = window.__ordenForm;
+  const paciente = DB.pacientes.find(p=>p.cedula===st.cedula);
+  const examenesSeleccionados = new Set(st.examenesExtra);
+  const tubos = construirTubosOrden(Array.from(examenesSeleccionados));
+  tubos.forEach(t => t.codigoBarras = generarCodigoBarras());
+  const orden = {id: DB.orderSeq++, pacienteCedula: paciente.cedula, pacienteNombre: `${paciente.nombres} ${paciente.apellidos}`, fecha: new Date().toISOString(), estado: "REGISTRADA", tubos, firmas: {}, diagnosticoMedico:""};
+  DB.ordenes.push(orden); saveDB();
+  window.__ordenForm = {cedula:"", perfiles:[], examenesExtra:[]};
+  toast(`Orden #${orden.id} creada`);
+  navigate("orden-detalle/"+orden.id);
+}
+
+function viewOrdenes(){
+  return `
+    <div class="page-head"><div><h1>Órdenes de Laboratorio</h1><p>Haz clic en una orden para ingresar resultados o gestionar su estado.</p></div></div>
+    <div class="card">
+      <table>
+        <thead><tr><th>Orden</th><th>Paciente</th><th>Fecha</th><th>Tubos</th><th>Estado</th></tr></thead>
+        <tbody>
+          ${[...DB.ordenes].reverse().map(o=>`
+            <tr class="clickable" onclick="navigate('orden-detalle/${o.id}')">
+              <td class="mono">#${o.id}</td><td>${o.pacienteNombre}</td>
+              <td>${new Date(o.fecha).toLocaleDateString("es-EC")}</td>
+              <td>${o.tubos.length} tubo(s)</td>
+              <td><span class="badge ${estadoBadgeClass(o.estado)}">${estadoLabel(o.estado)}</span></td>
+            </tr>`).join("")}
+        </tbody>
+      </table>
+    </div>
+  `;
+}
+
+const FLUJO = ["REGISTRADA","MUESTRAS_TOMADAS","EN_PROCESO","VALIDADO","FIRMADO","EMITIDO"];
+
+function viewOrdenDetalle(id){
+  const orden = DB.ordenes.find(o=>o.id===Number(id));
+  if(!orden) return `<div>Orden no encontrada</div>`;
+  const idxActual = FLUJO.indexOf(orden.estado);
+
+  return `
+    <div class="page-head">
+      <div><h1>Orden #${orden.id}</h1><p>${orden.pacienteNombre}</p></div>
+      <span class="badge ${estadoBadgeClass(orden.estado)}">${estadoLabel(orden.estado)}</span>
+    </div>
+    <div class="stepper">
+      ${FLUJO.map((est,i)=>`
+        ${i>0?`<div class="step-line ${i<=idxActual?'done':''}"></div>`:""}
+        <div class="step ${i<idxActual?'done':i===idxActual?'current':''}">
+          <div class="dot">${i<idxActual?'✓':i+1}</div><div class="lbl">${estadoLabel(est).split(" ")[0]}</div>
+        </div>`).join("")}
+    </div>
+    <div class="two-col">
+      <div>
+        <div class="card card-pad" style="margin-bottom:16px;">
+          <div class="section-title">Ingreso y Validación de Resultados</div>
+          ${orden.tubos.map((tubo,ti)=> tubo.items.map((it,ii)=>`
+            <div style="display:flex;align-items:center;gap:10px;padding:9px 0;border-bottom:1px dashed var(--line);">
+              <div style="flex:1;font-size:13.5px;font-weight:600;">${it.examNombre} <span style="font-weight:400;color:var(--ink-soft)">(${it.unidad})</span></div>
+              <input type="number" step="0.01" value="${it.resultado ?? ''}" placeholder="Valor"
+                style="width:100px;padding:6px 9px;border-radius:7px;border:1px solid var(--line);"
+                onchange="setResultado(${orden.id}, ${ti}, ${ii}, this.value)" />
+              ${it.semaforo ? `<span class="badge pill-${it.semaforo}">${it.semaforo.toUpperCase()}</span>` : `<span style="width:70px;"></span>`}
+            </div>
+          `).join("")).join("")}
+          <div style="margin-top:14px;display:flex;gap:8px;">
+            ${orden.estado==="REGISTRADA"?`<button class="btn btn-primary btn-sm" onclick="avanzarEstado(${orden.id},'MUESTRAS_TOMADAS')">Marcar muestras tomadas</button>`:""}
+            ${orden.estado==="MUESTRAS_TOMADAS"?`<button class="btn btn-primary btn-sm" onclick="avanzarEstado(${orden.id},'EN_PROCESO')">Enviar a procesamiento</button>`:""}
+            ${orden.estado==="EN_PROCESO"?`<button class="btn btn-accent btn-sm" onclick="validarOrden(${orden.id})">Validar Resultados y Activar IA</button>`:""}
+            ${orden.estado==="VALIDADO"?`<button class="btn btn-ai btn-sm" onclick="navigate('medico-bandeja')">Ir a Revisión Médica →</button>`:""}
+          </div>
+        </div>
+      </div>
+      <div>
+        <div class="card card-pad">
+          <div class="section-title">Tubos y Códigos de Barras</div>
+          ${orden.tubos.map(t=>`
+            <div class="tube-row">
+              <div class="tube-cap" style="background:${t.color}"></div>
+              <div style="flex:1;"><strong>${t.etiqueta}</strong></div>
+              <div class="tube-code">${t.codigoBarras}</div>
+            </div>`).join("")}
+        </div>
+      </div>
+    </div>
+  `;
+}
+
+function setResultado(ordenId, tuboIdx, itemIdx, valor){
+  const orden = DB.ordenes.find(o=>o.id===ordenId);
+  const item = orden.tubos[tuboIdx].items[itemIdx];
+  item.resultado = valor===""? null : Number(valor);
+  item.semaforo = item.resultado!==null ? calcularSemaforo(item.resultado, item.rango) : null;
+  saveDB(); renderContent();
+}
+function avanzarEstado(ordenId, nuevo){
+  const orden = DB.ordenes.find(o=>o.id===ordenId);
+  orden.estado = nuevo; saveDB(); renderContent(); toast(`Estado actualizado: ${estadoLabel(nuevo)}`);
+}
+function validarOrden(ordenId){
+  const orden = DB.ordenes.find(o=>o.id===ordenId);
+  const completos = orden.tubos.every(t=>t.items.every(it=>it.resultado!==null && it.resultado!==""));
+  if(!completos){ toast("Ingresa todos los valores antes de validar."); return; }
+  orden.estado = "VALIDADO";
+  evaluarMotorIA(orden); // Dispara el análisis del modelo clínico
+  saveDB(); renderContent();
+  toast(`Orden #${ordenId} validada por laboratorio.`);
+}
+
+function viewVerificacion(){
+  const emitidas = DB.ordenes.filter(o=>o.estado==="EMITIDO");
+  return `
+    <div class="page-head"><div><h1>Verificación Pública de Informes</h1><p>Validación de autenticidad mediante firma digital SHA-256.</p></div></div>
+    <div class="card card-pad">
+      ${emitidas.length ? emitidas.map(o=>`
+        <div style="padding:12px 0;border-bottom:1px solid var(--line);">
+          <strong>Orden #${o.id} — ${o.pacienteNombre}</strong> <span class="badge b-emitido">AUTÉNTICO</span>
+          <div class="hash-box" style="margin-top:6px;">Firma Médica SHA-256: ${o.firmas.DIRECTOR?.hash}</div>
+        </div>
+      `).join("") : `<div>Aún no hay informes emitidos. Finaliza una orden en el módulo médico para verla aquí.</div>`}
+    </div>
+  `;
+}
+
+// ---------- Render Engine ----------
+function renderContent(){
+  const el = document.getElementById("content");
+  if(!el) return;
+  const route = ROUTE.split("?")[0];
+  let html = "";
+  if(route === "panel") html = viewPanel();
+  else if(route === "pacientes") html = viewPacientes();
+  else if(route === "nueva-orden") html = viewNuevaOrden();
+  else if(route === "ordenes") html = viewOrdenes();
+  else if(route.startsWith("orden-detalle/")) html = viewOrdenDetalle(route.split("/")[1]);
+  else if(route === "citas-recepcion") html = viewCitasRecepcion();
+  else if(route === "medico-bandeja") html = viewMedicoBandeja();
+  else if(route === "mi-portal") html = viewMiPortal();
+  else if(route === "agendar-cita") html = viewAgendarCita();
+  else if(route === "verificacion") html = viewVerificacion();
+  else html = viewPanel();
+
+  if(window.__modal === "nuevo-paciente") html += modalNuevoPaciente();
+  el.innerHTML = html;
+}
+
+function render(){
+  if(!CURRENT_USER){
+    document.getElementById("app").innerHTML = renderLogin();
+    return;
+  }
+  renderShell();
+  renderContent();
+}
+
+render();
+</script>
+</body>
+</html>
