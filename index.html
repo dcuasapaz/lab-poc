@@ -185,10 +185,17 @@ tr.clickable:hover{background:var(--surface-alt);cursor:pointer;}
 
 .modal-overlay{position:fixed;inset:0;background:rgba(20,49,61,0.5);display:flex;align-items:center;justify-content:center;z-index:80;padding:16px;}
 .modal{background:#fff;border-radius:14px;max-width:520px;width:100%;max-height:90vh;overflow-y:auto;padding:22px 20px;}
-.exam-check-list{display:flex;flex-direction:column;gap:4px;max-height:220px;overflow-y:auto;border:1px solid var(--line);border-radius:8px;padding:6px;}
-.exam-check{display:flex;align-items:center;gap:10px;padding:9px 8px;border-radius:6px;font-size:13.5px;}
-.exam-check input{width:18px;height:18px;flex-shrink:0;}
-.exam-check .tag{margin-left:auto;font-size:11px;color:var(--ink-soft);}
+.exam-check-list{display:flex;flex-direction:column;gap:4px;max-height:280px;overflow-y:auto;border:1px solid var(--line);border-radius:8px;padding:6px;}
+.exam-check{display:flex;align-items:center;gap:10px;padding:8px;border-radius:6px;font-size:13px;}
+.exam-check:hover{background:var(--surface-alt);}
+.exam-check input{width:17px;height:17px;flex-shrink:0;}
+.exam-check .tag{margin-left:auto;font-size:11px;color:var(--ink-soft);white-space:nowrap;}
+.cat-pills{display:flex;gap:6px;overflow-x:auto;padding-bottom:8px;margin-bottom:10px;-webkit-overflow-scrolling:touch;}
+.cat-pill{
+  border:1px solid var(--line);background:var(--bg);color:var(--ink-soft);
+  padding:5px 11px;border-radius:20px;font-size:11.5px;font-weight:600;white-space:nowrap;
+}
+.cat-pill.active{background:var(--ink);color:#fff;border-color:var(--ink);}
 .hash-box{font-family:'IBM Plex Mono';font-size:11px;background:var(--surface-alt);padding:9px 11px;border-radius:8px;word-break:break-all;color:var(--ink-soft);}
 
 .result-item-row{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 0;border-bottom:1px dashed var(--line);}
@@ -200,14 +207,9 @@ tr.clickable:hover{background:var(--surface-alt);cursor:pointer;}
 .toast.show{opacity:1;}
 .toast .tube-chip{width:8px;height:8px;border-radius:50%;background:var(--accent);flex-shrink:0;}
 
-/* =========================================================================
-   RESPONSIVE MOBILE-FIRST (< 860px)
-   ========================================================================= */
 @media (max-width:860px){
   #app{flex-direction:column;}
   .sidebar{display:none;}
-
-  /* Header nativo móvil */
   .mobile-header{
     display:flex;align-items:center;justify-content:space-between;
     background:var(--ink);color:#fff;padding:12px 16px;position:sticky;top:0;z-index:40;
@@ -218,46 +220,25 @@ tr.clickable:hover{background:var(--surface-alt);cursor:pointer;}
   .mobile-header .m-role{font-size:10.5px;background:rgba(255,255,255,0.14);padding:3px 8px;border-radius:12px;font-weight:600;}
   .mobile-header .m-exit{background:none;border:none;color:#F4A9A3;padding:4px;display:flex;align-items:center;}
   .mobile-header .m-exit svg{width:19px;height:19px;}
-
-  /* Barra cambio de rol compacta */
   .demo-bar{padding:8px 14px;font-size:11.5px;flex-direction:column;align-items:stretch;gap:6px;}
   .demo-bar select{width:100%;font-size:13px;padding:7px 10px;}
-
-  /* Contenedor principal con espacio para tabbar inferior */
   .content{padding:18px 14px calc(92px + env(safe-area-inset-bottom)) 14px;}
-
   .page-head{flex-direction:column;align-items:stretch;gap:10px;margin-bottom:18px;}
   .page-head h1{font-size:20px;}
   .page-head .btn{width:100%;}
-
   .grid-stats{grid-template-columns:1fr 1fr;gap:10px;margin-bottom:18px;}
-  .stat{padding:13px 14px;}
-  .stat .num{font-size:22px;}
-
   .two-col,.form-grid{grid-template-columns:1fr;gap:14px;}
-  .field input,.field select,.field textarea{font-size:16px;padding:11px 12px;} /* Evita zoom automático en iOS */
-
+  .field input,.field select,.field textarea{font-size:16px;padding:11px 12px;}
   .kanban{grid-template-columns:repeat(6,74vw);gap:10px;}
-
-  /* Tablas responsivas tipo tarjeta en celular */
   .responsive-table thead{display:none;}
   .responsive-table, .responsive-table tbody, .responsive-table tr, .responsive-table td{display:block;width:100%;}
-  .responsive-table tr{
-    padding:14px;border-bottom:1px solid var(--line);position:relative;
-  }
-  .responsive-table td{
-    padding:4px 0;border:none;display:flex;justify-content:space-between;align-items:center;gap:10px;font-size:13px;
-  }
-  .responsive-table td::before{
-    content:attr(data-label);font-size:11px;font-weight:600;color:var(--ink-soft);text-transform:uppercase;
-  }
+  .responsive-table tr{padding:14px;border-bottom:1px solid var(--line);}
+  .responsive-table td{padding:4px 0;border:none;display:flex;justify-content:space-between;align-items:center;gap:10px;font-size:13px;}
+  .responsive-table td::before{content:attr(data-label);font-size:11px;font-weight:600;color:var(--ink-soft);text-transform:uppercase;}
   .responsive-table td:last-child{margin-top:8px;padding-top:8px;border-top:1px dashed var(--line);}
   .responsive-table td:last-child .btn{width:100%;}
-
   .ai-actions .btn{width:100%;}
   .result-item-row{flex-wrap:wrap;}
-
-  /* Bottom Navigation Bar (App Móvil) */
   .bottom-tabbar{
     display:flex;position:fixed;bottom:0;left:0;right:0;
     background:#FFFFFF;border-top:1px solid var(--line);
@@ -280,7 +261,7 @@ tr.clickable:hover{background:var(--surface-alt);cursor:pointer;}
 
 <script>
 /* =========================================================================
-   LIS BANTEC — Demo Full-Stack Responsive (Desktop + Móvil)
+   LIS BANTEC — Demo Full-Stack con Carga de Catálogo desde examenes.txt
    ========================================================================= */
 
 const ICONS = {
@@ -297,9 +278,141 @@ const ICONS = {
   logout:`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4M16 17l5-5-5-5M21 12H9"/></svg>`
 };
 
-const DB_KEY = "lis_bantec_demo_v4_mobile";
+// Respaldo embebido idéntico a examenes.txt por si se abre con doble clic (file://) sin servidor HTTP
+const FALLBACK_TXT = `
+1. HEMATOLOGÍA | HEM | Biometría Hemática | — | lila | - | 0 | 0 | 10 | -
+1. HEMATOLOGÍA | RET | Reticulocitos | % | lila | - | 0.5 | 2.5 | 8 | -
+1. HEMATOLOGÍA | VSG | Eritrosedimentación (VSG) | mm/h | lila | - | 0 | 20 | 6 | -
+1. HEMATOLOGÍA | HEMZ | Hematozoario | — | lila | - | 0 | 0 | 8 | -
+1. HEMATOLOGÍA | GSANG | Grupo Sanguíneo y Factor Rh | — | lila | - | 0 | 0 | 7 | -
+1. HEMATOLOGÍA | COOMBI | Coombs Indirecto | — | roja | inmunologia | 0 | 0 | 12 | -
+1. HEMATOLOGÍA | COOMBD | Coombs Directo | — | lila | - | 0 | 0 | 12 | -
+2. HEMOSTASIA | TP | Tiempo de Protrombina (TP) | seg | celeste | - | 11.0 | 13.5 | 8 | -
+2. HEMOSTASIA | INR | INR | — | celeste | - | 0.8 | 1.2 | 8 | -
+2. HEMOSTASIA | TTP | Tiempo de Tromboplastina Parcial (TTP) | seg | celeste | - | 25.0 | 35.0 | 8 | -
+2. HEMOSTASIA | FIB | Fibrinógeno | mg/dL | celeste | - | 200 | 400 | 14 | -
+2. HEMOSTASIA | FAC8 | Factor VIII | % | celeste | - | 50 | 150 | 35 | -
+2. HEMOSTASIA | FAC9 | Factor IX | % | celeste | - | 50 | 150 | 35 | -
+3. TUMORALES | PSA | PSA Total | ng/mL | roja | inmunologia | 0.0 | 4.0 | 18 | -
+3. TUMORALES | CEA | CEA | ng/mL | roja | inmunologia | 0.0 | 3.0 | 20 | -
+3. TUMORALES | CA153 | CA 15-3 | U/mL | roja | inmunologia | 0.0 | 30.0 | 22 | -
+3. TUMORALES | CA199 | CA 19-9 | U/mL | roja | inmunologia | 0.0 | 37.0 | 22 | -
+3. TUMORALES | CA125 | CA 125 | U/mL | roja | inmunologia | 0.0 | 35.0 | 22 | -
+3. TUMORALES | HE4 | HE4 | pmol/L | roja | inmunologia | 0.0 | 70.0 | 30 | -
+3. TUMORALES | BHCG | Beta-HCG | mUI/mL | roja | inmunologia | 0.0 | 5.0 | 15 | -
+4. HORMONALES | TSH | TSH | µUI/mL | roja | inmunologia | 0.4 | 4.0 | 15 | -
+4. HORMONALES | T3 | T3 | ng/dL | roja | inmunologia | 80 | 200 | 15 | -
+4. HORMONALES | FT4 | FT4 | ng/dL | roja | inmunologia | 0.8 | 1.8 | 16 | -
+4. HORMONALES | LH | LH | mUI/mL | roja | inmunologia | 1.5 | 12.0 | 16 | -
+4. HORMONALES | FSH | FSH | mUI/mL | roja | inmunologia | 1.5 | 12.4 | 16 | -
+4. HORMONALES | E2 | Estradiol | pg/mL | roja | inmunologia | 15 | 350 | 18 | -
+4. HORMONALES | PROG | Progesterona | ng/mL | roja | inmunologia | 0.2 | 25.0 | 18 | -
+4. HORMONALES | PRL | Prolactina | ng/mL | roja | inmunologia | 4.0 | 23.0 | 16 | -
+4. HORMONALES | TEST | Testosterona Total | ng/dL | roja | inmunologia | 280 | 800 | 18 | -
+4. HORMONALES | INS | Insulina | µU/mL | roja | inmunologia | 2.0 | 25.0 | 16 | -
+4. HORMONALES | CORTAM | Cortisol A.M. | µg/dL | roja | inmunologia | 6.0 | 23.0 | 18 | toma:08:00 AM(6-23)
+4. HORMONALES | CORTPM | Cortisol P.M. | µg/dL | roja | inmunologia | 3.0 | 15.0 | 18 | toma:16:00 PM(3-15)
+4. HORMONALES | VITB12 | Vitamina B12 | pg/mL | roja | inmunologia | 200 | 900 | 22 | -
+4. HORMONALES | ACFOL | Ac. Fólico | ng/mL | roja | inmunologia | 3.0 | 17.0 | 20 | -
+5. GASES Y ELECTROLITOS | ELEC | Na, K, Cl | mmol/L | roja | quimica | 135 | 145 | 15 | -
+5. GASES Y ELECTROLITOS | MG | Magnesio | mg/dL | roja | quimica | 1.7 | 2.2 | 9 | -
+5. GASES Y ELECTROLITOS | FOSF | Fósforo | mg/dL | roja | quimica | 2.5 | 4.5 | 9 | -
+5. GASES Y ELECTROLITOS | CA | Calcio | mg/dL | roja | quimica | 8.5 | 10.5 | 8 | -
+5. GASES Y ELECTROLITOS | CAION | Calcio Iónico | mmol/L | roja | quimica | 1.15 | 1.32 | 14 | -
+5. GASES Y ELECTROLITOS | GASO | Gasometría | pH | jeringa | - | 7.35 | 7.45 | 25 | -
+6. UROANÁLISIS | EMO | Elemental y Microscópico | — | uro | - | 0 | 0 | 6 | -
+6. UROANÁLISIS | GOTAF | Gota Fresca | — | uro | - | 0 | 0 | 6 | -
+6. UROANÁLISIS | PROT24 | Proteinuria 24 Horas | mg/24h | uro | - | 0 | 150 | 12 | -
+6. UROANÁLISIS | CLEAR | Clearance Creatinina | mL/min | uro | - | 80 | 120 | 15 | -
+7. COPROLÓGICO | COPRO | Coproparasitario | — | copro | - | 0 | 0 | 6 | -
+7. COPROLÓGICO | COPROS | Copro Seriado | — | copro | - | 0 | 0 | 14 | -
+7. COPROLÓGICO | SANGOC | Sangre Oculta | — | copro | - | 0 | 0 | 8 | -
+7. COPROLÓGICO | POLIM | Investigación de Polimorfos | — | copro | - | 0 | 0 | 7 | -
+7. COPROLÓGICO | HPYL | Helicobacter Pylori | — | copro | - | 0 | 0 | 16 | -
+8. INFECCIOSAS | HIV | HIV | — | roja | inmunologia | 0 | 0 | 15 | -
+8. INFECCIOSAS | HBSAG | HBsAg | — | roja | inmunologia | 0 | 0 | 15 | -
+8. INFECCIOSAS | HCV | Ac. HCV | — | roja | inmunologia | 0 | 0 | 16 | -
+8. INFECCIOSAS | HAVM | HAV IgM | — | roja | inmunologia | 0 | 0 | 18 | -
+8. INFECCIOSAS | VDRL | V.D.R.L. | — | roja | inmunologia | 0 | 0 | 8 | -
+8. INFECCIOSAS | PCR | PCR | mg/L | roja | inmunologia | 0.0 | 5.0 | 12 | -
+9. QUÍMICA SANGUÍNEA | GLU | Glucosa en Ayunas | mg/dL | roja | quimica | 70 | 100 | 6 | -
+9. QUÍMICA SANGUÍNEA | GPP | Glucosa Post Prandial 2 Horas | mg/dL | roja | quimica | 70 | 140 | 8 | toma:2h postprandial(70-140)
+9. QUÍMICA SANGUÍNEA | OGTT | Sobrecarga Glucosa | mg/dL | roja | quimica | 70 | 140 | 22 | curva:Basal(70-95);1h post(0-180);2h post(0-155)
+9. QUÍMICA SANGUÍNEA | HBA1C | Hemoglobina Glicosilada | % | lila | - | 4.0 | 5.6 | 18 | -
+9. QUÍMICA SANGUÍNEA | UREA | Urea | mg/dL | roja | quimica | 15 | 45 | 6 | -
+9. QUÍMICA SANGUÍNEA | CREA | Creatinina | mg/dL | roja | quimica | 0.6 | 1.3 | 6 | -
+9. QUÍMICA SANGUÍNEA | BILT | Bilirrubina Total | mg/dL | roja | quimica | 0.2 | 1.2 | 7 | -
+9. QUÍMICA SANGUÍNEA | BILD | Bilirrubina Directa | mg/dL | roja | quimica | 0.0 | 0.3 | 7 | -
+9. QUÍMICA SANGUÍNEA | ACUR | Ácido Úrico | mg/dL | roja | quimica | 3.5 | 7.2 | 7 | -
+9. QUÍMICA SANGUÍNEA | PROTT | Proteína Total | g/dL | roja | quimica | 6.0 | 8.3 | 7 | -
+9. QUÍMICA SANGUÍNEA | ALB | Albúmina | g/dL | roja | quimica | 3.5 | 5.0 | 7 | -
+9. QUÍMICA SANGUÍNEA | GLOB | Globulina | g/dL | roja | quimica | 2.0 | 3.5 | 7 | -
+9. QUÍMICA SANGUÍNEA | AMIL | Amilasa | U/L | roja | quimica | 28 | 100 | 10 | -
+9. QUÍMICA SANGUÍNEA | LIP | Lipasa | U/L | roja | quimica | 13 | 60 | 12 | -
+9. QUÍMICA SANGUÍNEA | TGP | Transaminasa Pirúvica (TGP) | U/L | roja | quimica | 7 | 56 | 8 | -
+9. QUÍMICA SANGUÍNEA | TGO | Transaminasa Oxalacética (TGO) | U/L | roja | quimica | 5 | 40 | 8 | -
+9. QUÍMICA SANGUÍNEA | FALC | Fosfatasa Alcalina | U/L | roja | quimica | 40 | 130 | 8 | -
+9. QUÍMICA SANGUÍNEA | GGT | GGT | U/L | roja | quimica | 8 | 61 | 10 | -
+9. QUÍMICA SANGUÍNEA | LDH | LDH | U/L | roja | quimica | 140 | 280 | 10 | -
+9. QUÍMICA SANGUÍNEA | COL | Colesterol Total | mg/dL | roja | quimica | 120 | 200 | 7 | -
+9. QUÍMICA SANGUÍNEA | HDL | Colesterol HDL | mg/dL | roja | quimica | 40 | 60 | 8 | -
+9. QUÍMICA SANGUÍNEA | LDL | Colesterol LDL | mg/dL | roja | quimica | 0 | 130 | 9 | -
+9. QUÍMICA SANGUÍNEA | TRIG | Triglicéridos | mg/dL | roja | quimica | 35 | 150 | 8 | -
+9. QUÍMICA SANGUÍNEA | B2MIC | B2 Microglobulina | mg/L | roja | inmunologia | 0.8 | 2.2 | 25 | -
+9. QUÍMICA SANGUÍNEA | HIERRO | Hierro Sérico | µg/dL | roja | quimica | 50 | 170 | 12 | -
+9. QUÍMICA SANGUÍNEA | TRANSF | Transferrina | mg/dL | roja | quimica | 200 | 360 | 16 | -
+9. QUÍMICA SANGUÍNEA | FERRIT | Ferritina | ng/mL | roja | inmunologia | 20 | 300 | 18 | -
+10. CARDÍACAS | CKMB | CK-MB | ng/mL | roja | inmunologia | 0.0 | 5.0 | 18 | -
+10. CARDÍACAS | TROPI | Troponina I | ng/mL | roja | inmunologia | 0.0 | 0.04 | 25 | -
+10. CARDÍACAS | TROPT | Troponina T | ng/mL | roja | inmunologia | 0.0 | 0.014 | 25 | -
+10. CARDÍACAS | PROBNP | ProBNP | pg/mL | lila | - | 0 | 125 | 38 | -
+10. CARDÍACAS | DIMD | Dímero D | ng/mL | celeste | - | 0 | 500 | 26 | -
+`;
 
-function seedData(){
+// Parser del archivo examenes.txt
+function parseExamenesTXT(texto){
+  const lista = [];
+  const lineas = texto.split(/\r?\n/);
+  for(const linea of lineas){
+    const l = linea.trim();
+    if(!l || l.startsWith("#")) continue;
+    const partes = l.split("|").map(s=>s.trim());
+    if(partes.length < 9) continue;
+
+    const [categoria, codigo, nombre, unidad, tubo, subcat, minStr, maxStr, precioStr, tiempoStr] = partes;
+    const ex = {
+      categoria,
+      codigo,
+      nombre,
+      unidad,
+      tubo,
+      subcategoriaRoja: subcat === "-" ? null : subcat,
+      rango: [parseFloat(minStr)||0, parseFloat(maxStr)||0],
+      precio: parseFloat(precioStr)||0
+    };
+
+    // Parseo de pruebas tiempo-dependientes (ej. curva:Basal(70-95);1h post(0-180))
+    if(tiempoStr && tiempoStr !== "-"){
+      const [tipo, tomasRaw] = tiempoStr.split(":");
+      if(tomasRaw){
+        const tomas = tomasRaw.split(";").map(t=>{
+          const match = t.match(/^(.*?)\(([\d.]+)-([\d.]+)\)$/);
+          if(match){
+            return {label: match[1].trim(), rango:[parseFloat(match[2]), parseFloat(match[3])]};
+          }
+          return {label: t.trim(), rango: ex.rango};
+        });
+        ex.tiempoDependiente = {tipo, tomas};
+      }
+    }
+    lista.push(ex);
+  }
+  return lista;
+}
+
+const DB_KEY = "lis_bantec_demo_v5_txt";
+
+function seedData(examenesCargados){
   return {
     usuarios: [
       {id:"u1", email:"admin@bantec.ec", pass:"1234", rol:"ADMIN", nombre:"Dr. Roberto Mendoza", cargo:"Director General / Dueño"},
@@ -311,39 +424,23 @@ function seedData(){
       {id:"lila", nombre:"Tapa Lila — EDTA", color:"#7A5FB0"},
       {id:"roja", nombre:"Tapa Roja/Amarilla — Suero", color:"#D6A33E"},
       {id:"celeste", nombre:"Tapa Celeste — Citrato", color:"#4FA6D1"},
+      {id:"uro", nombre:"Frasco Estéril — Orina", color:"#E6C229"},
+      {id:"copro", nombre:"Frasco Recolector — Heces", color:"#8C6239"},
+      {id:"jeringa", nombre:"Jeringa Heparinizada — Gases", color:"#D9534F"},
     ],
-    examenes: [
-      {codigo:"GLU", nombre:"Glucosa Basal", unidad:"mg/dL", tubo:"roja", subcategoriaRoja:"quimica", rango:[70,100], precio:6},
-      {codigo:"HBA1C", nombre:"Hemoglobina Glicosilada (HbA1c)", unidad:"%", tubo:"lila", rango:[4.0,5.6], precio:18},
-      {codigo:"COL", nombre:"Colesterol Total", unidad:"mg/dL", tubo:"roja", subcategoriaRoja:"quimica", rango:[120,200], precio:7},
-      {codigo:"TRIG", nombre:"Triglicéridos", unidad:"mg/dL", tubo:"roja", subcategoriaRoja:"quimica", rango:[35,150], precio:8},
-      {codigo:"TGO", nombre:"TGO (AST)", unidad:"U/L", tubo:"roja", subcategoriaRoja:"quimica", rango:[5,40], precio:8},
-      {codigo:"TGP", nombre:"TGP (ALT)", unidad:"U/L", tubo:"roja", subcategoriaRoja:"quimica", rango:[7,56], precio:8},
-      {codigo:"BIL", nombre:"Bilirrubina Total", unidad:"mg/dL", tubo:"roja", subcategoriaRoja:"quimica", rango:[0.2,1.2], precio:7},
-      {codigo:"TSH", nombre:"TSH Ultrasensible", unidad:"µUI/mL", tubo:"roja", subcategoriaRoja:"inmunologia", rango:[0.4,4.0], precio:15},
-      {codigo:"T4L", nombre:"T4 Libre", unidad:"ng/dL", tubo:"roja", subcategoriaRoja:"inmunologia", rango:[0.8,1.8], precio:16},
-      {codigo:"HEM", nombre:"Hemograma Completo", unidad:"—", tubo:"lila", rango:[0,0], precio:10},
-      {codigo:"TP", nombre:"Tiempo de Protrombina", unidad:"seg", tubo:"celeste", rango:[11,13.5], precio:9},
-      {codigo:"OGTT", nombre:"Curva de Glucosa (Tolerancia Oral)", unidad:"mg/dL",
-        tubo:"roja", subcategoriaRoja:"quimica", precio:22,
-        tiempoDependiente:{tipo:"curva", tomas:[
-          {label:"Basal (ayunas)", rango:[70,95]},
-          {label:"1 hora post-carga", rango:[0,180]},
-          {label:"2 horas post-carga", rango:[0,155]},
-        ]}},
-    ],
+    examenes: examenesCargados,
     perfiles: [
-      {id:1, nombre:"Chequeo Metabólico Básico", examenes:["GLU","COL","TRIG"], condicion:null},
-      {id:2, nombre:"Perfil Hepático", examenes:["TGO","TGP","BIL"], condicion:null},
-      {id:3, nombre:"Perfil Tiroideo", examenes:["TSH","T4L"], condicion:null},
-      {id:4, nombre:"Perfil Prenatal Básico", examenes:["HEM","GLU","TP"], condicion:{sexo:"F"}},
+      {id:1, nombre:"Chequeo Metabólico Básico", examenes:["GLU","COL","TRIG","UREA","CREA"], condicion:null},
+      {id:2, nombre:"Perfil Hepático Completo", examenes:["TGO","TGP","BILT","BILD","FALC","GGT"], condicion:null},
+      {id:3, nombre:"Perfil Tiroideo", examenes:["TSH","T3","FT4"], condicion:null},
+      {id:4, nombre:"Perfil Código Ictus / Emergencia", examenes:["HEM","TP","INR","TTP","GLU","UREA","CREA","ELEC"], condicion:null},
     ],
     pacientes: [
       {cedula:"1712345678", nombres:"María Elena", apellidos:"Suárez Toapanta", nacimiento:"1990-05-14", sexo:"F", embarazada:false, telefono:"0991234567"},
-      {cedula:"0923456781", nombres:"Carlos Andrés", apellidos:"Rivadeneira León", nacimiento:"1978-11-02", sexo:"M", embarazada:null, telefono:"0987654321"},
+      {cedula:"1708329642", nombres:"Edison Javier", apellidos:"Zúñiga Méndez", nacimiento:"1966-05-10", sexo:"M", embarazada:null, telefono:"0987654321"},
     ],
     citas: [
-      {id:501, pacienteCedula:"0923456781", pacienteNombre:"Carlos Andrés Rivadeneira León", fecha:"2026-12-10", hora:"08:30", examenes:["GLU","COL","TSH"], estado:"CONFIRMADA", origen:"Portal Paciente"}
+      {id:501, pacienteCedula:"1708329642", pacienteNombre:"Edison Javier Zúñiga Méndez", fecha:"2026-12-10", hora:"08:30", examenes:["HEM","TP","INR","TTP","GLU","UREA","CREA","ELEC"], estado:"CONFIRMADA", origen:"Portal Paciente"}
     ],
     ordenes: [
       {
@@ -356,14 +453,14 @@ function seedData(){
           {
             tipoTubo:"roja", color:"#D6A33E", etiqueta:"Química Sanguínea", codigoBarras:"09122600017",
             items:[
-              {examCodigo:"GLU", examNombre:"Glucosa Basal", unidad:"mg/dL", rango:[70,100], tomaLabel:null, resultado:138, semaforo:"amarillo"},
+              {examCodigo:"GLU", examNombre:"Glucosa en Ayunas", unidad:"mg/dL", rango:[70,100], tomaLabel:null, resultado:138, semaforo:"amarillo"},
               {examCodigo:"COL", examNombre:"Colesterol Total", unidad:"mg/dL", rango:[120,200], tomaLabel:null, resultado:185, semaforo:"verde"}
             ]
           },
           {
             tipoTubo:"roja", color:"#D6A33E", etiqueta:"Inmunología / Especiales", codigoBarras:"09122600024",
             items:[
-              {examCodigo:"TSH", examNombre:"TSH Ultrasensible", unidad:"µUI/mL", rango:[0.4,4.0], tomaLabel:null, resultado:6.8, semaforo:"amarillo"}
+              {examCodigo:"TSH", examNombre:"TSH", unidad:"µUI/mL", rango:[0.4,4.0], tomaLabel:null, resultado:6.8, semaforo:"amarillo"}
             ]
           }
         ],
@@ -377,9 +474,9 @@ function seedData(){
         ordenId:1001,
         pacienteCedula:"1712345678",
         pacienteNombre:"María Elena Suárez Toapanta",
-        hallazgo:"Glucosa Basal elevada (138 mg/dL) y TSH elevada (6.8 µUI/mL)",
-        justificacion:"La hiperglucemia en ayunas amerita evaluar promedio glucémico trimestral (HbA1c). La elevación de TSH sugiere hipotiroidismo subclínico; se recomienda confirmar con T4 Libre.",
-        examenesSugeridos:["HBA1C","T4L"],
+        hallazgo:"Glucosa en Ayunas elevada (138 mg/dL) y TSH elevada (6.8 µUI/mL)",
+        justificacion:"La hiperglucemia en ayunas amerita evaluar promedio glucémico trimestral (Hemoglobina Glicosilada). La elevación de TSH sugiere hipotiroidismo subclínico; se recomienda confirmar con FT4.",
+        examenesSugeridos:["HBA1C","FT4"],
         estado:"PENDIENTE_MEDICO",
         fecha: new Date().toISOString()
       }
@@ -387,17 +484,44 @@ function seedData(){
     seq: {"091226": 2},
     orderSeq: 1002,
     citaSeq: 502,
-    aiSeq: 902
+    aiSeq: 902,
+    fuenteCatalogo: "examenes.txt"
   };
 }
 
-function loadDB(){
-  const raw = localStorage.getItem(DB_KEY);
-  if(!raw){ const d = seedData(); localStorage.setItem(DB_KEY, JSON.stringify(d)); return d; }
-  try{ return JSON.parse(raw); }catch(e){ const d = seedData(); localStorage.setItem(DB_KEY, JSON.stringify(d)); return d; }
-}
+let DB = null;
 function saveDB(){ localStorage.setItem(DB_KEY, JSON.stringify(DB)); }
-let DB = loadDB();
+
+// Inicialización asíncrona leyendo examenes.txt
+async function initApp(){
+  let examenesTXT = [];
+  let origen = "examenes.txt (externo)";
+  try {
+    const resp = await fetch("examenes.txt?t=" + Date.now());
+    if(!resp.ok) throw new Error("No encontrado");
+    const text = await resp.text();
+    examenesTXT = parseExamenesTXT(text);
+  } catch(e) {
+    examenesTXT = parseExamenesTXT(FALLBACK_TXT);
+    origen = "examenes.txt (respaldo local)";
+  }
+
+  const raw = localStorage.getItem(DB_KEY);
+  if(!raw){
+    DB = seedData(examenesTXT);
+    DB.fuenteCatalogo = origen;
+    saveDB();
+  } else {
+    DB = JSON.parse(raw);
+    // Siempre sincronizamos el catálogo desde examenes.txt para que sea mantenible en vivo
+    if(examenesTXT.length > 0){
+      DB.examenes = examenesTXT;
+      DB.fuenteCatalogo = origen;
+      saveDB();
+    }
+  }
+  render();
+}
 
 // ---------- Sesión / Auth ----------
 let CURRENT_USER = JSON.parse(sessionStorage.getItem("lis_user") || "null");
@@ -482,13 +606,13 @@ function construirTubosOrden(examenCodigos){
   const tuboRoja = DB.tubos.find(t=>t.id==="roja");
   if(quimica.length){
     tubos.push({
-      tipoTubo:"roja", color:tuboRoja.color, etiqueta:"Química Sanguínea",
+      tipoTubo:"roja", color:tuboRoja.color, etiqueta:"Química Sanguínea (Suero)",
       items: quimica.map(ex=>({examCodigo:ex.codigo, examNombre:ex.nombre, unidad:ex.unidad, rango:ex.rango, tomaLabel:null, resultado:null, semaforo:null}))
     });
   }
   if(inmunologia.length){
     tubos.push({
-      tipoTubo:"roja", color:tuboRoja.color, etiqueta:"Inmunología / Especiales",
+      tipoTubo:"roja", color:tuboRoja.color, etiqueta:"Inmunología / Hormonas (Suero)",
       items: inmunologia.map(ex=>({examCodigo:ex.codigo, examNombre:ex.nombre, unidad:ex.unidad, rango:ex.rango, tomaLabel:null, resultado:null, semaforo:null}))
     });
   }
@@ -499,7 +623,7 @@ function construirTubosOrden(examenCodigos){
     });
   });
   otros.forEach(ex=>{
-    const tubo = DB.tubos.find(t=>t.id===ex.tubo);
+    const tubo = DB.tubos.find(t=>t.id===ex.tubo) || {color:"#888"};
     tubos.push({
       tipoTubo:ex.tubo, color:tubo.color, etiqueta:ex.nombre,
       items:[{examCodigo:ex.codigo, examNombre:ex.nombre, unidad:ex.unidad, rango:ex.rango, tomaLabel:null, resultado:null, semaforo:null}]
@@ -530,15 +654,15 @@ function evaluarMotorIA(orden){
         }
         if(it.examCodigo === "TSH"){
           hallazgos.push(`TSH fuera de rango (${it.resultado} µUI/mL)`);
-          sugeridos.add("T4L");
+          sugeridos.add("FT4");
         }
-        if(it.examCodigo === "COL" && it.resultado > 200){
-          hallazgos.push(`Colesterol elevado (${it.resultado} mg/dL)`);
-          sugeridos.add("TRIG");
+        if(it.examCodigo === "CREA" && it.resultado > 1.3){
+          hallazgos.push(`Creatinina elevada (${it.resultado} mg/dL)`);
+          sugeridos.add("CLEAR"); sugeridos.add("EMO");
         }
         if((it.examCodigo === "TGO" || it.examCodigo === "TGP") && it.resultado > 40){
           hallazgos.push(`Transaminasas elevadas (${it.examCodigo}: ${it.resultado} U/L)`);
-          sugeridos.add("BIL");
+          sugeridos.add("BILT"); sugeridos.add("GGT");
         }
       }
     });
@@ -597,7 +721,50 @@ function toast(msg){
   window.__toastTimer = setTimeout(()=>t.classList.remove("show"), 2800);
 }
 
-// ---------- Router & Navegación por Rol ----------
+// ---------- Selector Reutilizable de Exámenes por Categoría (HCU-010A) ----------
+function renderSelectorExamenes(selectedArr, stateKey){
+  const categorias = ["TODAS", ...new Set(DB.examenes.map(e=>e.categoria))];
+  const catActiva = window.__catFilter || "TODAS";
+  const busq = (window.__examSearch || "").toLowerCase();
+
+  const filtrados = DB.examenes.filter(ex=>{
+    const matchCat = catActiva === "TODAS" || ex.categoria === catActiva;
+    const matchTxt = !busq || (ex.nombre + " " + ex.codigo).toLowerCase().includes(busq);
+    return matchCat && matchTxt;
+  });
+
+  return `
+    <div class="cat-pills">
+      ${categorias.map(c=>`
+        <button type="button" class="cat-pill ${catActiva===c?'active':''}"
+          onclick="window.__catFilter='${c}'; renderContent();">
+          ${c === "TODAS" ? `Todas (${DB.examenes.length})` : c}
+        </button>
+      `).join("")}
+    </div>
+    <div style="margin-bottom:8px;">
+      <input type="text" placeholder="Filtrar examen por nombre o código (ej. Troponina, TSH, Glucosa)..."
+        value="${window.__examSearch||''}"
+        oninput="window.__examSearch=this.value; renderContent();"
+        style="width:100%;padding:8px 11px;border:1px solid var(--line);border-radius:8px;font-size:13px;" />
+    </div>
+    <div class="exam-check-list">
+      ${filtrados.map(ex=>`
+        <label class="exam-check">
+          <input type="checkbox" ${selectedArr.includes(ex.codigo)?"checked":""}
+            onchange="toggleArr(${stateKey},'${ex.codigo}'); renderContent();" />
+          <div>
+            <div>${ex.nombre}</div>
+            <div style="font-size:10.5px;color:var(--ink-soft);">${ex.categoria} · ${ex.codigo}</div>
+          </div>
+          <span class="tag">$${ex.precio}</span>
+        </label>
+      `).join("") || `<div style="padding:12px;font-size:12.5px;color:var(--ink-soft);">Sin coincidencias.</div>`}
+    </div>
+  `;
+}
+
+// ---------- Router & Navegación ----------
 let ROUTE = location.hash.replace("#","") || "panel";
 window.addEventListener("hashchange", ()=>{ ROUTE = location.hash.replace("#","") || "panel"; render(); });
 function navigate(route){ location.hash = route; window.scrollTo(0,0); }
@@ -626,7 +793,6 @@ function getNavByRole(rol){
       {id:"pacientes", label:"Pacientes", short:"Pacientes", icon:"patients"},
     ];
   }
-  // ADMIN (Dueño del centro médico)
   return [
     {id:"panel", label:"Panel Ejecutivo", short:"Panel", icon:"panel"},
     {id:"citas-recepcion", label:"Citas Agendadas", short:"Citas", icon:"calendar"},
@@ -646,7 +812,7 @@ function renderLogin(){
         <div class="chip"></div>
         <div>
           <h1>LIS BANTEC</h1>
-          <span>Plataforma Clínica y Laboratorio</span>
+          <span>Plataforma Clínica · Catálogo HCU-010A (${DB.examenes.length} exámenes)</span>
         </div>
       </div>
       <form onsubmit="return handleLoginSubmit(event)">
@@ -679,14 +845,14 @@ function renderLogin(){
   </div>`;
 }
 
-// ---------- Shell Principal (Desktop + Mobile) ----------
+// ---------- Shell Principal ----------
 function renderShell(){
   const navItems = getNavByRole(CURRENT_USER.rol);
   document.getElementById("app").innerHTML = `
     <aside class="sidebar">
       <div class="brand">
         <div class="tube-chip"></div>
-        <div class="brand-text">LIS BANTEC<span>Plataforma Clínica</span></div>
+        <div class="brand-text">LIS BANTEC<span>Catálogo: ${DB.examenes.length} pruebas</span></div>
       </div>
       <div class="user-pill">
         <strong>${CURRENT_USER.nombre}</strong>
@@ -698,6 +864,7 @@ function renderShell(){
         </button>`).join("")}
       </nav>
       <div class="sidebar-foot">
+        <div style="font-size:10.5px;color:#8FA6A2;padding:0 12px 8px 12px;">Fuente: ${DB.fuenteCatalogo}</div>
         <button class="nav-item" onclick="logout()" style="color:#F4A9A3;">
           ${ICONS.logout}<span>Cerrar sesión</span>
         </button>
@@ -714,7 +881,7 @@ function renderShell(){
       </header>
 
       <div class="demo-bar">
-        <span>Rol activo en presentación:</span>
+        <span>Rol activo en presentación (${DB.examenes.length} exámenes cargados desde TXT):</span>
         <select onchange="loginAs(this.value)">
           ${DB.usuarios.map(u=>`<option value="${u.id}" ${u.id===CURRENT_USER.id?'selected':''}>${u.rol} — ${u.nombre}</option>`).join("")}
         </select>
@@ -736,11 +903,11 @@ function renderShell(){
 // ---------- VISTAS PACIENTE ----------
 function viewAgendarCita(){
   const cedulaDefault = CURRENT_USER.cedula || "1712345678";
-  const st = window.__citaForm || (window.__citaForm = {cedula: cedulaDefault, fecha:"2026-12-11", hora:"08:30", examenes:["GLU","COL"]});
+  const st = window.__citaForm || (window.__citaForm = {cedula: cedulaDefault, fecha:"2026-12-11", hora:"08:30", examenes:["HEM","GLU","COL"]});
 
   return `
     <div class="page-head">
-      <div><h1>Agendar Cita</h1><p>Reserva tu turno para toma de muestras sin filas.</p></div>
+      <div><h1>Agendar Cita</h1><p>Selecciona tus exámenes del catálogo oficial HCU-010A.</p></div>
     </div>
     <div class="two-col">
       <div class="card card-pad">
@@ -765,16 +932,8 @@ function viewAgendarCita(){
             </div>
           </div>
           <div class="field">
-            <label>Selecciona los exámenes requeridos</label>
-            <div class="exam-check-list">
-              ${DB.examenes.map(ex=>`
-                <label class="exam-check">
-                  <input type="checkbox" ${st.examenes.includes(ex.codigo)?"checked":""}
-                    onchange="toggleArr(window.__citaForm.examenes,'${ex.codigo}'); renderContent();" />
-                  <span>${ex.nombre}</span> <span class="tag">$${ex.precio}</span>
-                </label>
-              `).join("")}
-            </div>
+            <label>Catálogo de Exámenes (${st.examenes.length} seleccionados)</label>
+            ${renderSelectorExamenes(st.examenes, "window.__citaForm.examenes")}
           </div>
           <button type="submit" class="btn btn-accent" style="width:100%;" ${st.examenes.length===0?"disabled":""}>Confirmar Reserva de Cita</button>
         </form>
@@ -785,9 +944,8 @@ function viewAgendarCita(){
         <div style="font-size:22px;font-weight:700;margin:10px 0;">
           Total estimado: $${st.examenes.reduce((acc,c)=> acc + (DB.examenes.find(e=>e.codigo===c)?.precio||0), 0)}.00
         </div>
-        <div style="font-size:12.5px;color:var(--ink-soft);line-height:1.5;">
-          • Acude con 8-12 horas de ayuno para perfiles metabólicos.<br/>
-          • Tu cita queda sincronizada con recepción al instante.
+        <div style="font-size:12px;color:var(--ink-soft);margin-bottom:10px;">
+          ${st.examenes.map(c=>DB.examenes.find(e=>e.codigo===c)?.nombre).join(" · ")}
         </div>
       </div>
     </div>
@@ -836,7 +994,7 @@ function viewMiPortal(){
           <div class="ai-reason">
             <strong>Motivo:</strong> ${s.hallazgo}<br/>
             <span>${s.justificacion}</span><br/>
-            <strong>Exámenes:</strong> ${s.examenesSugeridos.map(c=>DB.examenes.find(e=>e.codigo===c)?.nombre).join(", ")}
+            <strong>Exámenes:</strong> ${s.examenesSugeridos.map(c=>DB.examenes.find(e=>e.codigo===c)?.nombre || c).join(", ")}
           </div>
           <div class="ai-actions">
             <button class="btn btn-ai btn-sm" onclick="aprobarSugerenciaPaciente(${s.id})">Aceptar y Agendar Cita</button>
@@ -882,7 +1040,7 @@ function viewMiPortal(){
                 <span class="badge b-muestras">${c.estado}</span>
               </div>
               <div style="font-size:12px;color:var(--ink-soft);margin-top:4px;">
-                ${c.examenes.map(cod=>DB.examenes.find(e=>e.codigo===cod)?.nombre).join(", ")}
+                ${c.examenes.map(cod=>DB.examenes.find(e=>e.codigo===cod)?.nombre || cod).join(", ")}
               </div>
             </div>
           `).join("") : `<div style="font-size:13px;color:var(--ink-soft);">No tienes citas programadas.</div>`}
@@ -980,7 +1138,7 @@ function viewMedicoBandeja(){
         <div class="ai-reason">
           <strong>Hallazgo:</strong> ${s.hallazgo}<br/>
           <span>${s.justificacion}</span><br/>
-          <strong>Exámenes propuestos:</strong> ${s.examenesSugeridos.map(c=>DB.examenes.find(e=>e.codigo===c)?.nombre).join(" + ")}
+          <strong>Exámenes propuestos:</strong> ${s.examenesSugeridos.map(c=>DB.examenes.find(e=>e.codigo===c)?.nombre || c).join(" + ")}
         </div>
         <div class="ai-actions">
           <button class="btn btn-ai btn-sm" onclick="aprobarSugerenciaMedico(${s.id})">${ICONS.check} Aprobar y Enviar al Paciente</button>
@@ -1069,7 +1227,7 @@ function viewPanel(){
   return `
     <div class="page-head">
       <div><h1>${CURRENT_USER.rol==='ADMIN'?'Panel Ejecutivo':'Panel de Laboratorio'}</h1>
-      <p>Monitoreo operativo en tiempo real e indicadores clave.</p></div>
+      <p>Catálogo activo: <strong>${DB.examenes.length} exámenes</strong> en 10 áreas clínicas.</p></div>
       <button class="btn btn-accent" onclick="navigate('nueva-orden')">${ICONS.plus} Nueva orden</button>
     </div>
     <div class="grid-stats">
@@ -1153,40 +1311,51 @@ function submitNuevoPaciente(ev){
 
 function viewNuevaOrden(){
   const params = new URLSearchParams((ROUTE.split("?")[1]||""));
-  const st = window.__ordenForm || (window.__ordenForm = {cedula: params.get("cedula")||"1712345678", perfiles:[], examenesExtra:[]});
+  const st = window.__ordenForm || (window.__ordenForm = {cedula: params.get("cedula")||"1708329642", perfiles:[], examenesExtra:[]});
   if(params.get("cedula")) st.cedula = params.get("cedula");
   const paciente = DB.pacientes.find(p=>p.cedula===st.cedula);
-  const examenesSeleccionados = new Set(st.examenesExtra);
+  const examenesSeleccionados = new Set();
+  st.perfiles.forEach(pid=> DB.perfiles.find(x=>x.id===pid)?.examenes.forEach(e=>examenesSeleccionados.add(e)));
+  st.examenesExtra.forEach(e=>examenesSeleccionados.add(e));
   const tubosPreview = construirTubosOrden(Array.from(examenesSeleccionados));
 
   return `
-    <div class="page-head"><div><h1>Nueva Orden</h1><p>Consolidación automática de tubos por tipo de muestra.</p></div></div>
+    <div class="page-head"><div><h1>Nueva Orden (HCU-010A)</h1><p>Consolidación automática de tubos por tipo de muestra.</p></div></div>
     <div class="two-col">
       <div>
         <div class="card card-pad" style="margin-bottom:14px;">
           <div class="section-title">1. Paciente</div>
           <div class="field"><label>Cédula</label><input class="mono" value="${st.cedula}" oninput="window.__ordenForm.cedula=this.value; renderContent();" /></div>
-          ${paciente ? `<div style="background:var(--accent-soft);padding:10px;border-radius:8px;font-size:13px;"><strong>${paciente.nombres} ${paciente.apellidos}</strong></div>` : `<div style="color:var(--rojo);font-size:12px;">Paciente no encontrado</div>`}
+          ${paciente ? `<div style="background:var(--accent-soft);padding:10px;border-radius:8px;font-size:13px;"><strong>${paciente.nombres} ${paciente.apellidos}</strong> · ${edadDe(paciente.nacimiento)} años</div>` : `<div style="color:var(--rojo);font-size:12px;">Paciente no encontrado</div>`}
         </div>
+
         <div class="card card-pad" style="margin-bottom:14px;">
-          <div class="section-title">2. Exámenes</div>
-          <div class="exam-check-list">
-            ${DB.examenes.map(ex=>`
-              <label class="exam-check">
-                <input type="checkbox" ${st.examenesExtra.includes(ex.codigo)?"checked":""} onchange="toggleArr(window.__ordenForm.examenesExtra,'${ex.codigo}'); renderContent();" />
-                <span>${ex.nombre}</span> <span class="tag">${ex.codigo}</span>
-              </label>`).join("")}
+          <div class="section-title">2. Perfiles Rápidos</div>
+          <div style="display:flex;flex-wrap:wrap;gap:6px;">
+            ${DB.perfiles.map(pf=>`
+              <label style="border:1px solid var(--line);padding:6px 10px;border-radius:8px;font-size:12px;display:flex;align-items:center;gap:6px;cursor:pointer;">
+                <input type="checkbox" ${st.perfiles.includes(pf.id)?"checked":""}
+                  onchange="toggleArr(window.__ordenForm.perfiles,${pf.id}); renderContent();" />
+                ${pf.nombre}
+              </label>
+            `).join("")}
           </div>
         </div>
-        <button class="btn btn-accent" style="width:100%;" ${(!paciente || examenesSeleccionados.size===0)?"disabled":""} onclick="crearOrden()">Generar Orden (${tubosPreview.length} tubos)</button>
+
+        <div class="card card-pad" style="margin-bottom:14px;">
+          <div class="section-title">3. Exámenes Individuales (${examenesSeleccionados.size} en total)</div>
+          ${renderSelectorExamenes(st.examenesExtra, "window.__ordenForm.examenesExtra")}
+        </div>
+
+        <button class="btn btn-accent" style="width:100%;" ${(!paciente || examenesSeleccionados.size===0)?"disabled":""} onclick="crearOrden()">Generar Orden (${tubosPreview.length} tubos / ${examenesSeleccionados.size} pruebas)</button>
       </div>
       <div class="card card-pad">
-        <div class="section-title">Tubos Físicos Requeridos</div>
+        <div class="section-title">Tubos y Recipientes Requeridos</div>
         ${tubosPreview.map(t=>`
           <div class="tube-row">
             <div class="tube-cap" style="background:${t.color}"></div>
             <div><strong>${t.etiqueta}</strong><div style="font-size:12px;color:var(--ink-soft);">${t.items.map(i=>i.examNombre).join(", ")}</div></div>
-          </div>`).join("") || `<div style="font-size:13px;color:var(--ink-soft);">Selecciona exámenes...</div>`}
+          </div>`).join("") || `<div style="font-size:13px;color:var(--ink-soft);">Selecciona perfiles o exámenes...</div>`}
       </div>
     </div>
   `;
@@ -1197,7 +1366,11 @@ function toggleArr(arr, val){ const i = arr.indexOf(val); if(i>=0) arr.splice(i,
 function crearOrden(){
   const st = window.__ordenForm;
   const paciente = DB.pacientes.find(p=>p.cedula===st.cedula);
-  const tubos = construirTubosOrden(Array.from(new Set(st.examenesExtra)));
+  const examenesSeleccionados = new Set();
+  st.perfiles.forEach(pid=> DB.perfiles.find(x=>x.id===pid)?.examenes.forEach(e=>examenesSeleccionados.add(e)));
+  st.examenesExtra.forEach(e=>examenesSeleccionados.add(e));
+
+  const tubos = construirTubosOrden(Array.from(examenesSeleccionados));
   tubos.forEach(t => t.codigoBarras = generarCodigoBarras());
   const orden = {id: DB.orderSeq++, pacienteCedula: paciente.cedula, pacienteNombre: `${paciente.nombres} ${paciente.apellidos}`, fecha: new Date().toISOString(), estado: "REGISTRADA", tubos, firmas: {}, diagnosticoMedico:""};
   DB.ordenes.push(orden); saveDB();
@@ -1218,7 +1391,7 @@ function viewOrdenes(){
               <td data-label="Orden" class="mono">#${o.id}</td>
               <td data-label="Paciente"><strong>${o.pacienteNombre}</strong></td>
               <td data-label="Fecha">${new Date(o.fecha).toLocaleDateString("es-EC")}</td>
-              <td data-label="Muestras">${o.tubos.length} tubo(s)</td>
+              <td data-label="Muestras">${o.tubos.length} recipiente(s) · ${contarItems(o)} pr.</td>
               <td data-label="Estado"><span class="badge ${estadoBadgeClass(o.estado)}">${estadoLabel(o.estado)}</span></td>
             </tr>`).join("")}
         </tbody>
@@ -1250,17 +1423,28 @@ function viewOrdenDetalle(id){
       <div>
         <div class="card card-pad" style="margin-bottom:14px;">
           <div class="section-title">Ingreso de Resultados</div>
-          ${orden.tubos.map((tubo,ti)=> tubo.items.map((it,ii)=>`
+          ${orden.tubos.map((tubo,ti)=> tubo.items.map((it,ii)=>{
+            const cualitativo = it.rango[0]===0 && it.rango[1]===0;
+            return `
             <div class="result-item-row">
               <div style="flex:1;font-size:13.5px;font-weight:600;">${it.examNombre} <span style="font-weight:400;color:var(--ink-soft)">(${it.unidad})</span></div>
               <div style="display:flex;align-items:center;gap:6px;">
-                <input type="number" step="0.01" value="${it.resultado ?? ''}" placeholder="Valor"
-                  style="width:96px;padding:8px;border-radius:7px;border:1px solid var(--line);font-size:15px;"
-                  onchange="setResultado(${orden.id}, ${ti}, ${ii}, this.value)" />
+                ${cualitativo ? `
+                  <select style="padding:7px 9px;border-radius:7px;border:1px solid var(--line);font-size:13px;"
+                    onchange="setResultadoCualitativo(${orden.id}, ${ti}, ${ii}, this.value)">
+                    <option value="">Pendiente</option>
+                    <option value="Normal" ${it.resultado==="Normal"?"selected":""}>Normal / Negativo</option>
+                    <option value="Anormal" ${it.resultado==="Anormal"?"selected":""}>Anormal / Positivo</option>
+                  </select>
+                ` : `
+                  <input type="number" step="0.01" value="${it.resultado ?? ''}" placeholder="Valor"
+                    style="width:96px;padding:8px;border-radius:7px;border:1px solid var(--line);font-size:15px;"
+                    onchange="setResultado(${orden.id}, ${ti}, ${ii}, this.value)" />
+                `}
                 ${it.semaforo ? `<span class="badge pill-${it.semaforo}">${it.semaforo.toUpperCase()}</span>` : ``}
               </div>
-            </div>
-          `).join("")).join("")}
+            </div>`;
+          }).join("")).join("")}
           <div style="margin-top:14px;display:flex;gap:8px;flex-wrap:wrap;">
             ${orden.estado==="REGISTRADA"?`<button class="btn btn-primary btn-sm" style="width:100%;" onclick="avanzarEstado(${orden.id},'MUESTRAS_TOMADAS')">Marcar muestras tomadas</button>`:""}
             ${orden.estado==="MUESTRAS_TOMADAS"?`<button class="btn btn-primary btn-sm" style="width:100%;" onclick="avanzarEstado(${orden.id},'EN_PROCESO')">Enviar a procesamiento</button>`:""}
@@ -1289,6 +1473,13 @@ function setResultado(ordenId, tuboIdx, itemIdx, valor){
   const item = orden.tubos[tuboIdx].items[itemIdx];
   item.resultado = valor===""? null : Number(valor);
   item.semaforo = item.resultado!==null ? calcularSemaforo(item.resultado, item.rango) : null;
+  saveDB(); renderContent();
+}
+function setResultadoCualitativo(ordenId, tuboIdx, itemIdx, valor){
+  const orden = DB.ordenes.find(o=>o.id===ordenId);
+  const item = orden.tubos[tuboIdx].items[itemIdx];
+  item.resultado = valor || null;
+  item.semaforo = valor==="Normal" ? "verde" : (valor==="Anormal" ? "rojo" : null);
   saveDB(); renderContent();
 }
 function avanzarEstado(ordenId, nuevo){
@@ -1346,6 +1537,7 @@ function renderContent(){
 }
 
 function render(){
+  if(!DB) return;
   if(!CURRENT_USER){
     document.getElementById("app").innerHTML = renderLogin();
     return;
@@ -1354,7 +1546,7 @@ function render(){
   renderContent();
 }
 
-render();
+initApp();
 </script>
 </body>
 </html>
